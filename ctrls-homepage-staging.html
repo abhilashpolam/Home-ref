@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asia's Largest Rated-4 Data Center Network | CtrlS</title>
+<meta name="description" content="Rated-4 datacenters and GPU cloud, engineered for AI density. 370 MW live, 4 GW+ planned, up to 250 kW per rack across 19 datacenters in 9 Indian markets.">
+<link rel="stylesheet" href="https://use.typekit.net/zri0xfx.css">
+<style>
+:root{
+  /* Brand palette – CtrlS Brand Identity Guidelines V1.1 (exact values) */
+  --forest:#46B946; --black:#000000; --emerald:#004641; --seafoam:#5BC791; --ocean:#026873; --loyal:#024059;
+  --g6:#3F4646; --g5:#535A5A; --g4:#676E6E; --g3:#99A0A0; --g2:#D2D9D9; --g1:#EBF0F0;
+  --text:#FFFFFF; --muted:#D2D9D9; --line:rgba(91,199,145,.22); --card:rgba(255,255,255,.04);
+  --max:1240px; --font:"CtrlSHelvetica","Helvetica Neue",Helvetica,Arial,sans-serif; --head:"acumin-pro","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+section{position:relative;padding:112px 0}
+.bg-emerald{background:var(--emerald)}
+.bg-grad{background:linear-gradient(180deg,var(--black) 0%,var(--emerald) 100%)}
+.bg-grad2{background:linear-gradient(180deg,var(--emerald) 0%,var(--black) 100%)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--seafoam);margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:28px;height:6px;background:var(--forest)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(34px,4.2vw,54px);max-width:900px}
+h3{font-size:22px;letter-spacing:-.01em;line-height:1.25}
+.lead{font-size:19px;color:var(--muted);max-width:720px;margin-top:20px}
+.g{color:var(--forest)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:#000;font-weight:700;font-size:15px;padding:15px 24px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--seafoam)}
+.btn-o{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.7);color:#fff;font-weight:600;font-size:15px;padding:14px 22px;transition:border-color .2s,color .2s}
+.btn-o:hover{border-color:var(--forest);color:var(--forest)}
+.link{color:var(--seafoam);font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.link:hover{color:var(--forest)}
+.arrow{transition:transform .2s}
+a:hover .arrow{transform:translateX(4px)}
+/* stepped strip motif */
+.strips{display:flex;align-items:center}
+.strips i{display:block;height:8px}
+.strips i:nth-child(1){width:64px;background:var(--forest)}
+.strips i:nth-child(2){width:30px;background:#fff}
+.strips i:nth-child(3){width:46px;background:var(--ocean);margin-left:10px}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+/* asset slots (review mode) */
+body.slots [data-slot]{outline:2px dashed #F5C542;outline-offset:3px;position:relative}
+body.slots [data-slot]::after{content:"ASSET SLOT · " attr(data-slot);position:absolute;left:6px;top:6px;z-index:50;background:#F5C542;color:#000;font:700 11px/1.3 var(--font);padding:4px 7px;max-width:280px;pointer-events:none}
+.logo-nav{display:block;width:312px;height:auto}.logo-foot{display:block;width:312px;max-width:100%;height:auto}
+.logo-slot{width:150px;height:30px;display:flex;align-items:center;justify-content:center;border:1.5px dashed rgba(255,255,255,.5);font-size:11px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.8);text-transform:uppercase}
+
+.ph{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .4s}.ph.broken{opacity:0}
+.imgbox{background:linear-gradient(150deg,var(--ocean),var(--emerald) 60%,#000);overflow:hidden;position:relative}
+/* ticker */
+.ticker{background:var(--black);border-bottom:1px solid var(--line);overflow:hidden;height:38px;display:flex;align-items:center;font-size:13px;color:var(--muted)}
+.ticker .tag{flex:none;background:var(--forest);color:#000;font-weight:800;font-size:11px;letter-spacing:.12em;padding:0 14px;height:38px;display:flex;align-items:center;z-index:2}
+.ticker .track{display:flex;gap:56px;white-space:nowrap;padding-left:40px;animation:tick 45s linear infinite}
+.ticker{position:relative}.allnews{position:absolute;right:0;top:0;height:38px;display:flex;align-items:center;padding:0 16px 0 28px;background:linear-gradient(90deg,transparent,#000 30%);color:var(--forest);font-weight:700;font-size:12px;z-index:2}
+.ticker:hover .track{animation-play-state:paused}
+.ticker .track span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--forest);margin-right:12px;vertical-align:1px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* nav */
+nav.top{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+nav.top ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600}
+.menu .dd{position:relative}
+.menu .ddt{display:inline-flex;gap:6px;align-items:center;padding:28px 0;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.menu .ddt span{font-size:10px;color:var(--seafoam)}
+.ddm{position:absolute;left:-24px;top:100%;display:flex;gap:36px;padding:26px 28px;background:#000;border:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(8px);transition:all .2s;z-index:60;white-space:nowrap}
+.menu .dd:nth-child(2) .ddm{left:-360px}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:none}
+.ddc{display:flex;flex-direction:column;gap:10px;min-width:150px}
+.ddc p{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--seafoam);margin-bottom:4px}
+.ddc a{font-size:14px;font-weight:500;color:var(--g1);text-transform:none;letter-spacing:0}
+.ddc a:hover{color:var(--forest)}
+nav.top ul a{color:var(--g1);transition:color .2s}
+nav.top ul a:hover{color:var(--forest)}
+nav.top .btn{padding:11px 18px;font-size:14px}
+@media(max-width:980px){nav.top ul{display:none}}
+
+/* hero */
+#hero{min-height:calc(100vh - 110px);display:flex;align-items:center;padding:80px 0 60px;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,rgba(0,70,65,.9),#000 70%)}
+#hall{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+#hero.intro #heroFinal{display:none}
+#heroIntro{position:relative;min-height:260px}
+#hero:not(.intro) #heroIntro{display:none}
+.iline{position:absolute;left:0;top:0;max-width:44vw;font-size:clamp(34px,4.6vw,68px);font-weight:800;letter-spacing:-.02em;line-height:1.05;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.iline.on{opacity:1;transform:none}.iline.off{opacity:0;transform:translateY(-24px)}
+.skip{all:unset;cursor:pointer;position:absolute;left:32px;bottom:28px;z-index:3;font-size:13px;font-weight:700;padding:9px 14px;border:1px solid rgba(91,199,145,.4);color:var(--g1)}
+.skip:hover{border-color:var(--forest);color:var(--forest)}
+#hero:not(.intro) .skip{display:none}
+#hero.intro .shade{opacity:.35}
+#hero .shade{transition:opacity 1.2s;position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 48%,rgba(0,0,0,.1) 100%)}
+#hero .wrap{position:relative;z-index:2;width:100%}
+#hero .kicker{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--seafoam);margin-bottom:22px}
+#hero h1{font-size:clamp(44px,6.4vw,88px);max-width:900px}
+#hero h1 .w{display:inline-block;opacity:0;transform:translateY(30px);animation:wup .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wup{to{opacity:1;transform:none}}
+#hero .lead{font-size:21px;max-width:640px;margin-top:26px;opacity:0;animation:fade 1s .9s forwards}
+#hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;opacity:0;animation:fade 1s 1.1s forwards}
+@keyframes fade{to{opacity:1}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--line)}
+.stat{padding:26px 24px 0 0;border-right:1px solid var(--line);margin-right:24px}
+.stat:last-child{border-right:none}
+.stat .n{font-size:clamp(34px,4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat .n small{font-size:.5em;font-weight:700;margin-left:4px;color:var(--forest)}
+.stat .l{font-size:14px;color:var(--muted);margin-top:10px}
+.stat .pre{font-style:normal;font-size:.36em;font-weight:700;color:var(--seafoam);margin-right:8px;vertical-align:.9em}
+.stat.clk{cursor:pointer}
+.hint{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1.5px solid var(--seafoam);color:var(--seafoam);font-size:11px;font-weight:800;font-style:normal;border-radius:50%;margin-left:6px;position:relative;cursor:help;vertical-align:1px}
+.hint .tip{position:absolute;bottom:28px;right:-12px;width:300px;background:#fff;color:#000;font-size:13px;font-weight:500;line-height:1.45;padding:14px 16px;opacity:0;visibility:hidden;transform:translateY(6px);transition:all .2s;z-index:30;text-align:left}
+.hint:hover .tip,.hint:focus .tip,.hint.open .tip{opacity:1;visibility:visible;transform:none}
+.asof{font-size:12px;color:var(--g3);margin-top:18px}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.stat{margin-bottom:20px}}
+
+/* trust */
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;border:1px solid var(--line)}
+.tcell{padding:28px 22px;border-right:1px solid var(--line)}
+.tcell:last-child{border-right:none}
+.tcell .n{font-size:40px;font-weight:800;color:var(--forest);letter-spacing:-.03em;line-height:1}
+.tcell .l{font-size:14px;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.tgrid{grid-template-columns:repeat(3,1fr)}.tcell{border-bottom:1px solid var(--line)}}
+.tintro{margin-top:64px;display:flex;flex-direction:column;gap:8px}.tintro h3{font-size:26px}
+.marquee{overflow:hidden;margin-top:48px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee .mt{display:flex;gap:64px;width:max-content;animation:tick 50s linear infinite}
+.marquee .lg{font-size:22px;font-weight:800;color:var(--g2);letter-spacing:-.01em;white-space:nowrap;opacity:.85}
+.video-card{margin-top:48px;display:grid;grid-template-columns:1.4fr 1fr;border:1px solid var(--line);background:var(--card);min-height:300px}
+.vc-visual{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--emerald),var(--black));display:flex;align-items:center;justify-content:center}
+.vc-visual .names{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 40px;gap:10px}
+.vc-visual .names span{font-size:30px;font-weight:800;color:rgba(255,255,255,.08);white-space:nowrap}
+.vc-visual .names span b{color:rgba(70,185,70,.25)}
+.play{position:relative;z-index:2;width:84px;height:84px;background:var(--forest);display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.video-card:hover .play{transform:scale(1.08)}
+.vc-copy{padding:40px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+@media(max-width:820px){.video-card{grid-template-columns:1fr}}
+
+/* audiences */
+.aud{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.acard{border:1px solid var(--line);background:var(--card);padding:30px 26px;display:flex;flex-direction:column;gap:16px;transition:border-color .3s,transform .3s,background .3s}
+.acard:hover{border-color:var(--forest);transform:translateY(-6px);background:rgba(70,185,70,.06)}
+.acard .who{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--seafoam)}
+.acard h3{font-size:23px;min-height:58px}
+.acard .proof{font-size:14px;color:var(--muted);padding-top:14px;border-top:1px solid var(--line)}
+.acard .link{margin-top:auto;font-size:14px}
+.ico{width:44px;height:44px;stroke:var(--forest);fill:none;stroke-width:1.6}
+@media(max-width:980px){.aud{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.aud{grid-template-columns:1fr}}
+
+/* solutions tabs */
+.tabs{display:grid;grid-template-columns:300px 1fr;gap:0;margin-top:56px;border:1px solid var(--line);min-height:440px}
+.tablist{border-right:1px solid var(--line);display:flex;flex-direction:column}
+.tab{all:unset;cursor:pointer;padding:22px 26px;border-bottom:1px solid var(--line);font-weight:700;font-size:17px;color:var(--g2);display:flex;justify-content:space-between;align-items:center;position:relative;transition:color .2s,background .2s}
+.tab:last-child{border-bottom:none}
+.tab::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--forest);transition:width .25s}
+.tab[aria-selected=true]{color:#fff;background:rgba(70,185,70,.08)}
+.tab[aria-selected=true]::before{width:5px}
+.tab:hover{color:#fff}
+.tab:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
+.panel{padding:44px;display:none;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.panel.on{display:grid;animation:pin .5s ease}
+@keyframes pin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.panel h3{font-size:30px;line-height:1.15}
+.panel ul{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.panel li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--g1)}
+.panel li::before{content:"";flex:none;width:10px;height:10px;background:var(--forest);margin-top:7px}
+.panel li b{color:#fff}
+.panel .link{margin-top:28px}
+.picon{border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,rgba(70,185,70,.14),rgba(0,0,0,.2) 70%);aspect-ratio:4/3.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;position:relative}
+.picon svg{width:42%;max-width:180px;fill:none;stroke:var(--forest);stroke-width:1.6;animation:pin .6s ease}
+.picon .cap{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--seafoam)}
+.picon .strips{position:absolute;left:24px;bottom:22px}
+.pvis{border:1px solid var(--line);background:linear-gradient(160deg,rgba(0,70,65,.6),rgba(0,0,0,.4));aspect-ratio:4/3.2;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:24px;gap:10px}
+.pvis .blk{flex:1;background:var(--forest);transform-origin:bottom;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
+.pvis .blk.o{background:transparent;border:2px solid rgba(91,199,145,.5)}
+@keyframes grow{from{transform:scaleY(0)}}
+.pvis .cap{position:absolute;left:24px;top:22px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--seafoam)}
+@media(max-width:900px){.tabs{grid-template-columns:1fr}.tablist{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line)}.tab{border-bottom:none;border-right:1px solid var(--line);white-space:nowrap}.panel{grid-template-columns:1fr;padding:28px}}
+
+/* speed */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px;align-items:end}
+.rico{fill:none;stroke:var(--forest);stroke-width:1.6;display:block;margin-bottom:18px}
+.ladder{align-items:end}
+.rung .bar{height:16px;background:var(--forest);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.in .rung .bar{transform:scaleX(1)}
+.rung:nth-child(2) .bar{transition-delay:.2s}.rung:nth-child(3) .bar{transition-delay:.4s}.rung:nth-child(4) .bar{transition-delay:.6s}
+.rung .k{font-size:13px;font-weight:700;color:var(--seafoam);letter-spacing:.14em;margin-top:18px}
+.rung h3{margin-top:6px}
+.rung p{font-size:15px;color:var(--muted);margin-top:8px}
+.speedrow{display:flex;align-items:center;gap:28px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line);flex-wrap:wrap}
+.speedrow .big{font-size:96px;font-weight:800;color:var(--forest);line-height:.9;letter-spacing:-.04em}
+@media(max-width:820px){.ladder{grid-template-columns:1fr 1fr}}
+
+/* seven things */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}
+.chip{all:unset;cursor:pointer;padding:11px 18px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--g2);transition:all .2s}
+.chip:hover{border-color:var(--forest);color:#fff}
+.chip[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:#000}
+.chip:focus-visible{outline:2px solid #fff}
+.sev{display:grid;grid-template-columns:1fr;gap:28px;margin-top:28px}
+.sevcopy{border:1px solid var(--line);background:var(--card);padding:36px}
+.sevcopy h3{font-size:26px}
+.sevcopy ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.sevcopy li{padding-left:22px;position:relative;color:var(--g1)}
+.sevcopy li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;background:var(--forest)}
+.sevcopy .src{font-size:12px;color:var(--g3);margin-top:24px}
+.lab{border:1px solid var(--line);background:#000;padding:28px}
+.lab .lt{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--seafoam)}
+.lab .ctl{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.lab .ctl button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:9px 13px;border:1px solid var(--line);color:var(--g2)}
+.lab .ctl button.on{background:var(--forest);color:#000;border-color:var(--forest)}
+.lab .ctl button:focus-visible{outline:2px solid #fff}
+.schem{display:flex;flex-direction:column;gap:14px}
+.path{display:flex;align-items:center;gap:8px}
+.path .pl{width:54px;font-size:11px;font-weight:700;color:var(--g3);letter-spacing:.1em}
+.node{all:unset;cursor:pointer;flex:1;text-align:center;font-size:12px;font-weight:700;padding:10px 4px;border:1.5px solid var(--forest);color:#fff;background:rgba(70,185,70,.1);transition:all .25s}
+.node.alt{border-style:dashed}
+.node.fail{border-color:#5a5a5a;color:#7c7c7c;background:transparent;text-decoration:line-through}
+.node:focus-visible{outline:2px solid #fff}
+.wire{width:14px;height:2px;background:var(--forest);flex:none}
+.rack{display:flex;align-items:center;gap:14px;margin-top:6px;padding:14px;border:1.5px solid var(--forest);transition:all .3s}
+.rack.down{border-color:#8a2d2d;background:rgba(138,45,45,.15)}
+.rack .leds{display:flex;gap:4px}
+.rack .leds i{width:8px;height:8px;background:var(--forest);animation:blink 1.2s infinite}
+.rack .leds i:nth-child(2){animation-delay:.3s}.rack .leds i:nth-child(3){animation-delay:.6s}
+.rack.down .leds i{background:#8a2d2d;animation:none}
+@keyframes blink{50%{opacity:.25}}
+.labstat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.labstat div{border:1px solid var(--line);padding:12px}
+.labstat b{display:block;font-size:22px}
+.labstat span{font-size:12px;color:var(--g3)}
+.caption{font-size:14px;color:var(--g1);margin-top:14px;min-height:42px}
+@media(max-width:980px){.sev{grid-template-columns:1fr}}
+
+.lab2{border:1px solid var(--line);background:#000;padding:36px;margin-top:28px}
+.lab2 .lt{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--seafoam)}
+.labhead{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.labhead h3{font-size:30px;margin-top:6px}
+.labside{display:flex;flex-direction:column;align-items:flex-end;gap:12px}.instr{font-size:14px;color:var(--g2);max-width:340px;text-align:right}
+.labbtns{display:flex;gap:10px;flex-wrap:wrap}.labbtns button{cursor:pointer;border:none;font-family:inherit}
+.labbtns .btn-o{background:transparent}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.side{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:14px}
+.side h4{font-size:20px;font-weight:800}
+.side .sub{font-size:14px;color:var(--muted);margin-top:-8px}
+.paths{flex:1;display:flex;flex-direction:column;gap:10px}
+.prow{flex:1;display:flex;align-items:stretch;gap:6px}
+.prow .pl{font-size:11px;font-weight:700;color:var(--g3);letter-spacing:.08em;width:44px;display:flex;align-items:center}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 4px;border:1.5px solid var(--forest);background:rgba(70,185,70,.08);transition:all .35s;text-align:center}
+.stage svg{width:30px;height:30px;fill:none;stroke:var(--forest);stroke-width:2.5}
+.stage span{font-size:11px;font-weight:600;line-height:1.25}
+.stage.off{border-color:#555;background:transparent;opacity:.4;text-decoration:line-through}
+.stage.off svg{stroke:#888}
+.stage.active{border-color:var(--seafoam);background:rgba(91,199,145,.22)}
+.stage.active span::after{content:" · in use";color:var(--seafoam);font-weight:800}
+.srv{display:flex;align-items:center;gap:14px;padding:14px 16px;border:2px solid var(--forest);font-weight:800;font-size:16px;transition:all .35s}
+.srv svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.5}
+.srv.on{color:var(--forest)}
+.srv.down{border-color:#c0504d;color:#ff8a80;background:rgba(192,80,77,.12)}
+.dfact{font-size:13px;color:var(--g2);border-top:1px solid var(--line);padding-top:12px}
+.dfact b{color:#fff;font-size:18px;margin-right:6px}
+.lab2 .caption{font-size:16px;color:#fff;margin-top:18px;min-height:48px;border-left:4px solid var(--forest);padding-left:14px}
+@media(max-width:900px){.sides{grid-template-columns:1fr}.prow .pl{display:none}}
+
+/* check the difference: tabs + AI-ready */
+.ctabs{display:flex;margin-top:18px;border-bottom:1px solid var(--line)}
+.ctabs button{all:unset;cursor:pointer;padding:14px 24px;font-weight:700;font-size:16px;color:var(--g3);border-bottom:3px solid transparent;margin-bottom:-1px}
+.ctabs button.on{color:#fff;border-color:var(--forest)}
+.ctabs button:focus-visible{outline:2px solid #fff}
+.cdiff .lab2{margin-top:0;border-top:none}
+.aibox{border:1px solid var(--line);border-top:none;background:radial-gradient(ellipse at 20% 0%,rgba(0,70,65,.55),#000 60%);padding:36px}
+.aibox .lt{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--seafoam)}
+.aih{font-size:30px;margin-top:6px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.ai-chip{all:unset;cursor:pointer;padding:11px 16px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--g2);transition:all .2s}
+.ai-chip:hover{border-color:var(--forest);color:#fff}
+.ai-chip.on{background:var(--forest);color:#000;border-color:var(--forest)}
+.ai-chip:focus-visible{outline:2px solid #fff}
+.ai-slider{margin-top:24px}.ai-slider label{font-size:13px;color:var(--g3);font-weight:600}
+.ai-slider input{width:100%;margin-top:10px;accent-color:#46B946;height:28px}
+.ai-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--g3)}
+.ai-grid{display:grid;grid-template-columns:260px 1fr;gap:32px;margin-top:28px}
+.ai-rackwrap{border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;background:#000}
+.ai-kw{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1}.ai-kw small{font-size:20px;color:var(--forest);margin-left:6px}
+.ai-kwl{font-size:13px;color:var(--g3);margin-top:-6px}
+.ai-rack{width:150px;border:2px solid #5BC79199;padding:8px;display:flex;flex-direction:column-reverse;gap:5px;height:260px}
+.ai-unit{height:20px;border:1px solid #5BC79133;display:flex;align-items:center;gap:4px;padding:0 6px;transition:all .3s}
+.ai-unit i{width:5px;height:5px;background:#5BC79144}
+.ai-unit.on{border-color:var(--forest);background:rgba(70,185,70,.18)}
+.ai-unit.on i{background:var(--forest);animation:blink 1.4s infinite}
+.ai-unit.on i:nth-child(2){animation-delay:.3s}.ai-unit.on i:nth-child(3){animation-delay:.6s}
+.ai-wl{font-size:15px;font-weight:700;text-align:center}.ai-wd{font-size:13px;color:var(--g2);text-align:center}
+.ai-meter{position:relative;height:56px;margin-top:4px}
+.ai-track{position:absolute;left:0;right:0;top:18px;height:20px;display:flex}
+.ai-band{height:100%;position:relative}.ai-band span{position:absolute;top:26px;left:4px;font-size:11px;font-weight:700;color:var(--g3);white-space:nowrap}
+.ai-fill{position:absolute;left:0;top:18px;height:20px;background:linear-gradient(90deg,#5BC791,#46B946);transition:width .45s cubic-bezier(.2,.7,.2,1);opacity:.9}
+.ai-mark{position:absolute;top:8px;height:40px;border-left:2px dashed #fff8}.ai-mark b{position:absolute;top:-16px;left:-30px;font-size:11px;color:#fff;white-space:nowrap}
+.ai-cool{display:flex;align-items:center;gap:16px;margin-top:40px;padding:18px 20px;border:1px solid var(--line)}
+.ai-cool svg{width:44px;height:44px;fill:none;stroke:var(--forest);stroke-width:2.2;flex:none}
+.ai-cool h4{font-size:18px}.ai-cool p{font-size:14px;color:var(--g2)}
+.ai-cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.ai-res{border:2px solid var(--line);padding:20px;transition:all .35s}
+.ai-res .who{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g3)}
+.ai-res .v{font-size:22px;font-weight:800;margin-top:8px}.ai-res p{font-size:14px;color:var(--g2);margin-top:6px}
+.ai-res.ok{border-color:var(--forest)}.ai-res.ok .v{color:var(--forest)}
+.ai-res.warn{border-color:#C9A227}.ai-res.warn .v{color:#F0C94A}
+.ai-res.no{border-color:#c0504d;background:rgba(192,80,77,.1)}.ai-res.no .v{color:#ff8a80}
+.ai-src{font-size:12px;color:var(--g3);margin-top:22px}.ai-src a{color:var(--seafoam)}
+@media(max-width:900px){.ai-grid,.ai-cmp{grid-template-columns:1fr}}
+/* campuses / map */
+.camp{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:56px}
+.mapbox{border:1px solid var(--line);background:radial-gradient(circle at 40% 50%,rgba(0,70,65,.55),#000 75%);position:relative;min-height:520px}
+.mapbox svg{width:100%;height:100%;position:absolute;inset:0}
+.mnode{cursor:pointer}
+.mnode circle.core{fill:var(--forest);transition:r .2s}
+.mnode.edge circle.core{fill:var(--seafoam)}
+.mnode.up circle.core{fill:none;stroke:var(--seafoam);stroke-width:1.5}
+.mnode .pulse{fill:none;stroke:var(--forest);opacity:.6;animation:pulse 2.6s infinite}
+@keyframes pulse{from{r:6;opacity:.7}to{r:26;opacity:0}}
+.mnode text{fill:var(--g1);font-size:12px;font-weight:600;font-family:var(--font)}
+.mnode.sel circle.core{fill:#fff}
+.mapleg{position:absolute;right:20px;top:16px;display:flex;gap:18px;font-size:12px;color:var(--g2)}
+.mapleg i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.cityp{border:1px solid var(--line);background:var(--card);padding:32px;display:flex;flex-direction:column;gap:12px}
+.cimg{height:150px;margin:-32px -32px 6px}
+.cityp h3{font-size:30px}
+.cityp table{width:100%;border-collapse:collapse;margin-top:6px}
+.cityp td{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cityp td:last-child{text-align:right;font-weight:700;color:var(--forest)}
+.flag2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.fcard{border:1px solid var(--line);padding:30px;grid-template-columns:1fr 210px!important;background:linear-gradient(150deg,rgba(0,70,65,.5),rgba(0,0,0,.2));display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:center}
+.fcard .who{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--seafoam)}
+.fcard h3{font-size:26px;margin:8px 0}
+.fcard .img{aspect-ratio:1}
+.fcard .img i{flex:1;background:rgba(255,255,255,.18)}
+@media(max-width:980px){.camp,.flag2{grid-template-columns:1fr}.fcard{grid-template-columns:1fr}}
+
+/* stories */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.case{color:inherit;text-decoration:none;border:1px solid var(--line);background:var(--card);padding:32px;display:flex;flex-direction:column;gap:14px;transition:border-color .3s}
+.case:hover{border-color:var(--forest)}
+.case .who{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--seafoam)}
+.case .n{font-size:48px;font-weight:800;color:var(--forest);letter-spacing:-.03em;line-height:1}
+.case p{font-size:15px;color:var(--muted)}
+.case .link{margin-top:auto}
+.later{margin-top:18px;border:1px dashed rgba(91,199,145,.35);padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--g2);font-size:15px}
+@media(max-width:980px){.cases{grid-template-columns:1fr}}
+
+/* sustainability */
+.susimg{height:320px;margin-top:48px}
+.sus{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.scard{border:1px solid var(--line);padding:32px;background:var(--card)}
+.scard .who{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--seafoam)}
+.scard .n{font-size:56px;font-weight:800;color:var(--forest);letter-spacing:-.03em;line-height:1;margin:12px 0}
+.scard h3{margin:12px 0}
+.scard p{font-size:15px;color:var(--muted)}
+.timeline{margin-top:56px;position:relative;padding-top:30px}
+.timeline .rail{height:2px;background:var(--line);position:relative}
+.timeline .fill{position:absolute;left:0;top:0;height:2px;width:0;background:var(--forest);transition:width 1.6s ease}
+.timeline.in .fill{width:100%}
+.timeline .pts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:-8px}
+.timeline .pt i{display:block;width:14px;height:14px;background:var(--forest)}
+.timeline .pt b{display:block;font-size:28px;font-weight:800;margin-top:16px}
+.timeline .pt span{color:var(--muted);font-size:15px}
+.impact{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.impact div{padding:24px 20px 0 0}
+.impact b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.impact span{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.sus,.impact{grid-template-columns:1fr 1fr}}
+
+/* recognition */
+.rec{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin-top:56px}
+.rcard{border:1px solid var(--line);padding:32px;background:linear-gradient(150deg,rgba(70,185,70,.12),rgba(0,0,0,.3))}
+.rcard .n{font-size:56px;font-weight:800;color:var(--forest);letter-spacing:-.03em;line-height:1;margin:12px 0}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.badge{border:1px solid var(--line);padding:18px;display:flex;gap:14px;align-items:center;font-size:14px;font-weight:600}
+.badge::before{content:"";flex:none;width:12px;height:28px;background:linear-gradient(var(--forest) 50%,var(--ocean) 50%)}
+@media(max-width:980px){.rec{grid-template-columns:1fr}.badges{grid-template-columns:1fr 1fr}}
+
+/* resources */
+.rtabs{display:flex;gap:10px;margin-top:48px;flex-wrap:wrap}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.res{border:1px solid var(--line);background:var(--card);padding:28px;display:flex;flex-direction:column;gap:12px;min-height:210px;transition:border-color .3s,transform .3s}
+.res:hover{border-color:var(--forest);transform:translateY(-4px)}
+.res .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--seafoam)}
+.res h3{font-size:19px}
+.res .link{margin-top:auto;font-size:14px}
+@media(max-width:980px){.rgrid{grid-template-columns:1fr}}
+
+/* careers + final */
+.careers{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.final{text-align:left;padding:140px 0}
+.final h2{font-size:clamp(48px,7vw,96px)}
+.final .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+footer{background:#000;border-top:1px solid var(--line);padding:64px 0 32px;font-size:14px;color:var(--g2)}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:28px}
+footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--seafoam);margin-bottom:14px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+footer a:hover{color:var(--forest)}
+.fbot{display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--g3);flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.careers{grid-template-columns:1fr}}
+
+/* review toggle */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#hero h1 .w,#hero .lead,#hero .ctas{opacity:1;transform:none}}
+
+/* ===== interaction layer ===== */
+.sprog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--forest);transform-origin:left;transform:scaleX(0)}
+nav.top ul a{position:relative}
+nav.top ul a.act{color:var(--forest)}
+nav.top ul a::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--forest);transform:scaleX(0);transition:transform .3s}
+nav.top ul a.act::after{transform:scaleX(1)}
+.spot{background-image:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(70,185,70,.13),transparent 65%)}
+.dots{display:flex;gap:5px;margin-top:14px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border:1.5px solid rgba(91,199,145,.45);transition:background .35s,border-color .35s}
+.dots i.lit{background:var(--forest);border-color:var(--forest)}
+.draw *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s ease}
+.in .draw *,.draw.go *{stroke-dashoffset:0}
+@keyframes drawk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.panel.on .picon svg *{stroke-dasharray:1;animation:drawk 1.2s ease both}
+.tabs{position:relative}
+.tprog{position:absolute;left:0;top:-1px;height:3px;width:300px;background:rgba(91,199,145,.15);overflow:hidden}
+.tprog b{display:block;height:100%;width:100%;background:var(--forest);transform-origin:left;transform:scaleX(0)}
+.rung{opacity:.3;transition:opacity .5s}
+.rung.lit{opacity:1}
+#ladder.in .rung:not(.lit) .bar{transform:scaleX(0)}
+.rung .rico{transition:transform .5s}
+.rung.lit .rico{transform:translateY(-4px)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.speedrow.in .big{animation:pop .7s cubic-bezier(.2,.7,.2,1) both}
+.mline{stroke:rgba(91,199,145,.35);stroke-width:1.2;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease,stroke .3s,stroke-width .3s}
+.map-on .mline{stroke-dashoffset:0}
+.mline.hl{stroke:var(--forest);stroke-width:2.2}
+#mpulses circle{fill:#fff}
+@keyframes invite{0%,100%{box-shadow:0 0 0 0 rgba(70,185,70,.6)}50%{box-shadow:0 0 0 12px rgba(70,185,70,0)}}
+#drill.invite{animation:invite 1.6s ease 3}
+.lsteps{display:flex;gap:8px;margin-top:22px}
+.lsteps i{width:28px;height:6px;background:rgba(91,199,145,.25);transition:background .3s}
+.lsteps i.on{background:var(--forest)}
+.susimg img{transform:scale(1.12);will-change:transform}
+.case .more{max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .45s;font-size:14px;color:var(--g1);border-left:3px solid var(--forest);padding-left:12px}
+.case:hover .more,.case:focus-within .more{max-height:120px;opacity:1}
+.badge{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s,border-color .3s;position:relative}
+.badges.in .badge{opacity:1;transform:none}
+.badge:hover{border-color:var(--forest)}
+.badge .bt{position:absolute;left:12px;bottom:calc(100% + 8px);background:#fff;color:#000;font-size:12px;font-weight:500;padding:8px 10px;width:240px;opacity:0;visibility:hidden;transition:all .2s;z-index:5}
+.badge:hover .bt,.badge:focus .bt{opacity:1;visibility:visible}
+@keyframes resin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.res{animation:resin .5s ease both}
+@media (prefers-reduced-motion:reduce){.draw *,.mline{stroke-dashoffset:0!important}.rung,.badge{opacity:1!important;transform:none!important}}
+
+/* ===== LIGHT OPTION: white / Grey-1 content sections, dark brand bands kept for hero, map, sustainability, careers, CTA ===== */
+.lsec{--text:#000;--muted:#3F4646;--g1:#000;--g2:#3F4646;--g3:#535A5A;--seafoam:#026873;--line:rgba(0,70,65,.16);--card:#FFFFFF;color:#000;background:#FFFFFF!important}
+.lsec.alt{background:#EBF0F0!important}
+.lsec .acard,.lsec .case,.lsec .res,.lsec .sevcopy,.lsec .scard,.lsec .picon,.lsec .rcard{background:#fff;box-shadow:0 1px 0 rgba(0,70,65,.06)}
+.lsec.alt .acard,.lsec.alt .res,.lsec.alt .case,.lsec.alt .rcard{background:#fff}
+.lsec .btn-o{border-color:#000;color:#000}
+.lsec .tab[aria-selected=true],.lsec .tab:hover,.lsec .panel li b,.lsec .chip:hover,.lsec .ctabs button.on{color:#000}
+.lsec .pvis{background:linear-gradient(160deg,#004641,#026873)}
+.lsec .spot{background-image:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(70,185,70,.10),transparent 65%)}
+.lsec .marq img,.lsec .logo-row img{filter:none}
+/* interactive "screens" stay dark inside light sections */
+.lsec .lab2,.lsec .aibox,.lsec .ai-rackwrap{--text:#fff;--muted:#D2D9D9;--g1:#EBF0F0;--g2:#D2D9D9;--g3:#99A0A0;--seafoam:#5BC791;--line:rgba(91,199,145,.22);--card:rgba(255,255,255,.04);color:#fff}
+.lsec .lab2 .btn-o{border-color:rgba(255,255,255,.7);color:#fff}
+.lsec .ctabs button{color:#535A5A}
+.top{background:#000!important}
+
+/* rev6 */
+.lsteps{display:none}
+.lab2 .caption:empty{display:none}
+#hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.88) 55%,#000 100%);pointer-events:none;z-index:1}
+.mapleg i{border-radius:50%;vertical-align:0}
+.mapleg span:nth-child(1) i{width:12px;height:12px}
+.mapleg span:nth-child(2) i{width:9px;height:9px}
+.mapleg span:nth-child(3) i{width:10px;height:10px;background:transparent}
+.mnode.sel circle.core{fill:var(--forest);stroke:#fff;stroke-width:2.5}
+.mnode.edge.sel circle.core{fill:var(--seafoam)}
+.mnode.up.sel circle.core{fill:none;stroke:#fff;stroke-width:2.5}
+.res{position:relative;overflow:hidden;transition:border-color .3s,transform .3s,background .3s}
+.res::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--forest);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.res:hover::before,.res:focus-visible::before{width:100%}
+.res:hover{background:rgba(70,185,70,.06)}
+.lsec .res:hover{background:#F4FAF5}
+.res .rd{font-size:15px;color:var(--g2);line-height:1.5}
+.res .link .arrow{display:inline-block;transition:transform .3s}
+.res:hover .link .arrow{transform:translateX(6px)}
+
+/* fit "Check the difference" tools in one screen */
+.aibox{padding:26px 30px}
+.aih{font-size:26px;margin-top:4px}
+.aibox>p.muted{margin-top:4px!important;font-size:15px}
+.ai-chips{margin-top:16px;gap:8px}
+.ai-chip{padding:8px 13px;font-size:13px}
+.ai-slider{margin-top:18px}
+.ai-shead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ai-lk{font-size:12px;color:var(--g2);display:flex;align-items:center;gap:8px}
+.ai-lk i{width:0;height:14px;border-left:2px dashed #fff9}
+.ai-trk{position:relative;height:30px;margin-top:10px}
+.ai-trk .ai-track{position:absolute;left:0;right:0;top:4px;height:22px;display:flex}
+.ai-band span{top:50%;left:8px;transform:translateY(-50%);font-size:10.5px;color:#fff;opacity:.9}
+.ai-trk .ai-fill{top:4px;height:22px;opacity:.55}
+.ai-trk .ai-mark{top:0;height:30px}
+.ai-trk input{position:absolute;inset:0;width:100%;height:30px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.ai-trk input::-webkit-slider-runnable-track{background:transparent;height:30px}
+.ai-trk input::-moz-range-track{background:transparent}
+.ai-trk input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;background:#fff;border:3px solid var(--forest);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.ai-trk input::-moz-range-thumb{width:16px;height:24px;background:#fff;border:3px solid var(--forest);border-radius:0}
+.ai-trk input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ai-scale{margin-top:4px}
+.ai-grid{grid-template-columns:280px 1fr;gap:18px;margin-top:18px}
+.ai-rackwrap{display:grid;grid-template-columns:78px 1fr;grid-template-rows:auto auto auto 1fr;column-gap:18px;row-gap:4px;align-items:start;padding:18px}
+.ai-rack{grid-column:1;grid-row:1/5;width:78px;height:160px;padding:6px;gap:3px}
+.ai-unit{height:auto;flex:1;padding:0 5px}
+.ai-unit i{width:4px;height:4px}
+.ai-kw{font-size:44px}.ai-kw small{font-size:17px}
+.ai-kwl{margin-top:0}
+.ai-wl,.ai-wd{text-align:left}
+.ai-wl{margin-top:8px}
+.ai-grid>div:last-child{display:grid;grid-template-columns:1fr 2fr;gap:18px;align-items:stretch}
+.ai-cool{margin-top:0;flex-direction:column;align-items:flex-start;gap:10px;padding:18px}
+.ai-cool svg{width:38px;height:38px}
+.ai-cool h4{font-size:17px;line-height:1.25}
+.ai-cmp{margin-top:0;gap:18px}
+.ai-res{padding:18px}
+.ai-res .v{font-size:20px}
+.ai-src{grid-column:1/-1;margin-top:0;font-size:12px}
+/* Rated-4 simulator */
+.cdiff .lab2{padding:24px 30px}
+.labhead h3{font-size:26px}
+.labhead .muted{font-size:15px}
+.sides{margin-top:18px;gap:16px}
+.side{padding:18px;gap:10px}
+.side h4{font-size:18px}
+.paths{gap:6px}
+.stage{padding:8px 4px;gap:4px}
+.stage svg{width:24px;height:24px}
+.srv{padding:10px 14px}
+.dfact{padding-top:8px}
+.lab2 .caption{margin-top:12px;min-height:0}
+@media(max-width:900px){.ai-grid,.ai-grid>div:last-child{grid-template-columns:1fr}.ai-rackwrap{grid-template-columns:78px 1fr}}
+
+/* rev: solutions photos */
+.pimg{overflow:hidden;background:linear-gradient(160deg,#026873,#004641)!important}
+.pimg svg{position:absolute;stroke:#5BC791!important}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;animation:pin .6s ease}
+.pimg img.broken{display:none}
+.pimg .cap{position:absolute;left:18px;bottom:16px;z-index:1;background:rgba(0,0,0,.55);color:#fff!important;padding:7px 12px}
+/* rev: sustainability, staging design */
+#sustainability{padding-bottom:96px}
+.ytl{position:relative;margin-top:48px;padding:132px 0 132px}
+.ytl .yrs{display:flex;justify-content:space-between;border-bottom:1px solid #99A0A0;padding:0 0 10px}
+.ytl .yrs span{font-size:13px;font-weight:700;color:#99A0A0;width:0;display:flex;justify-content:center;white-space:nowrap}
+.ytl .yrs span.hl{color:#000000}
+.ytl .ms{position:absolute;left:var(--x);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:230px}
+.ytl .ms b{font-size:clamp(34px,3.2vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1;color:#000000}
+.ytl .ms span{font-size:14px;color:#3F4646;margin-top:6px;line-height:1.45}
+.ytl .ms i{display:block;width:2px;height:30px;background:#000000;position:relative}
+.ytl .ms i::after{content:"";position:absolute;left:-4px;width:10px;height:10px;background:#46B946}
+.ytl .ms.up{bottom:calc(132px + 28px)}.ytl .ms.up i{margin-top:10px}.ytl .ms.up i::after{top:-2px}
+.ytl .ms.dn{top:calc(132px + 30px)}.ytl .ms.dn i{margin-bottom:10px}.ytl .ms.dn i::after{bottom:-2px}
+.ytl .ms::before{content:"";position:absolute;left:50%;transform:translateX(-50%);width:34px;height:5px;background:#46B946}
+.ytl .ms.up::before{bottom:-26px}.ytl .ms.dn::before{top:-30px}
+.land{position:relative;width:100%;aspect-ratio:3250/798;overflow:hidden;margin-top:8px;background:#fff}
+.land.fb{background:linear-gradient(180deg,#FFFFFF 0%,#EBF0F0 35%,#5BC791 70%,#024059 100%)}
+.land img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:bottom;will-change:transform}
+.land img.broken{display:none}
+#sustainability .sus{margin-top:56px}
+@media(max-width:900px){.ytl .yrs span:nth-child(odd):not(.hl){visibility:hidden}.ytl .ms{width:160px}.ytl .ms span{font-size:12px}}
+
+/* rev3: staging fonts (Acumin Pro via Typekit kit; Helvetica from staging) */
+@font-face{font-family:"CtrlSHelvetica";src:url("/assets/fonts/HelveticaLTStd-Roman.woff2") format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:"CtrlSHelvetica";src:url("/assets/fonts/HelveticaLTStd-Bold.woff2") format("woff2");font-weight:700 900;font-display:swap}
+h1,h2,h3,.iline,.n,.big,.num,.ai-kw,.ytl .ms b,#heroStats b,.cnt,.tcell .n,.final h2{font-family:var(--head)}
+h1,h2,h3,.iline{font-weight:700}
+
+/* rev3: staging-style header: fixed, transparent over the hero, dark glass once scrolled, hides on scroll down */
+nav.top{position:fixed!important;left:0;right:0;top:var(--navtop,38px);background:transparent!important;backdrop-filter:none!important;border-bottom:1px solid transparent!important;transition:transform .35s ease,background .3s,top .1s;z-index:60}
+nav.top.solid{background:rgba(0,0,0,.6)!important;backdrop-filter:blur(10px)!important}
+nav.top.hide{transform:translateY(-140%)}
+nav.top .menu .ddt{font-family:var(--font);font-weight:700;font-size:15px;color:#fff;letter-spacing:0}
+.navcta{display:inline-flex;align-items:center;gap:16px;background:#fff;color:#000;border:1px solid #46B946;padding:12px 14px 9px;font-family:var(--font);font-weight:700;font-size:15px;transition:background .2s}
+.navcta span{color:#46B946;font-size:20px;line-height:0;transform:translateY(-1px)}
+.navcta:hover{background:#EBF0F0}
+.ddm{background:#fff!important;border:1px solid #D2D9D9!important;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.ddc p{color:#004641!important}
+.ddc a{color:#000!important}.ddc a:hover{color:#026873!important}
+#hero{padding-top:150px!important}
+.sprog{top:auto}
+
+/* rev3: footprint + careers on light backgrounds */
+#campuses .mapbox{background:radial-gradient(circle at 40% 50%,#EBF0F0,#FFFFFF 75%)!important;border-color:#D2D9D9}
+#campuses .mnode text{fill:#3F4646}
+#campuses .mnode.sel circle.core{fill:#46B946;stroke:#000;stroke-width:2.5}
+#campuses .mapleg{color:#3F4646}
+#campuses .cityp{background:#fff}
+#campuses .cityp td{border-color:#EBF0F0}
+#careers .lead{color:#3F4646}
+/* rev3: AI-ready verdicts in brand colours (no amber/red) */
+.ai-res.warn{border-color:#5BC791!important;border-style:dashed!important}.ai-res.warn .v{color:#5BC791!important}
+.ai-res.no{border-color:#99A0A0!important;background:rgba(255,255,255,.05)!important}.ai-res.no .v{color:#D2D9D9!important}
+</style>
+</head>
+<body>
+
+<!-- 00 · NEWS TICKER -->
+<div class="ticker" aria-label="Latest news">
+  <div class="tag">LATEST</div>
+  <div class="track" id="tickerTrack"></div>
+  <a class="allnews" href="/newsroom/" target="_blank" rel="noopener">All news →</a>
+</div>
+
+<!-- NAV -->
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a href="#hero" aria-label="CtrlS home"><svg class="logo-nav" viewBox="20 22 404 78" role="img" aria-label="CtrlS – Asia's Largest Rated 4 Datacenter"><g>
+    <path fill="#FFFFFF" d="M193.32,74.84c0,3.84,1.92,11.15,14.5,11.15,6.83,0,14.38-1.68,14.38-8.99,0-5.39-5.15-6.83-12.46-8.51l-7.31-1.68c-11.15-2.64-21.93-5.15-21.93-20.26,0-7.67,4.07-21.21,26.49-21.21,21.09,0,26.73,13.78,26.85,22.17h-13.78c-.36-3-1.56-10.31-14.14-10.31-5.39,0-11.99,2.04-11.99,8.27,0,5.39,4.44,6.47,7.31,7.19l16.78,4.07c9.47,2.4,18.1,6.23,18.1,18.58,0,20.73-21.21,22.53-27.21,22.53-25.17,0-29.48-14.5-29.48-23.01h13.9Z"/>
+    <path fill="#52AE32" d="M55.9,37.8c11.99,0,14.14,7.79,15.34,11.87h14.38c-.84-10.19-9.11-24.33-29.72-24.33-17.86,0-31.76,12.23-31.76,36.32s13.18,36.2,31.52,36.2c17.26,0,27.09-10.43,29.96-25.41h-14.38c-1.8,8.39-7.31,12.94-15.34,12.94-12.11,0-17.02-11.15-17.02-23.49,0-19.54,10.19-24.09,17.02-24.09"/>
+  </g>
+  <rect fill="#52AE32" x="157.15" y="27.13" width="13.42" height="68.92"/>
+  <g>
+    <path fill="#52AE32" d="M136.2,53.74h-.24v-8.75h-12.71v51.06h13.3v-26.61c0-5.63,1.92-12.23,12.34-12.23,1.2,0,2.64,0,3.84.24v-13.66c-.84-.12-1.68-.12-2.64-.12-8.15,0-11.15,4.91-13.9,10.07"/>
+    <path fill="#52AE32" d="M110.43,31.09h-13.42v13.9h-6.95v9.59h6.95v30.92c0,6.71,2.04,11.15,13.66,11.15h1.8c2.04,0,4.19-.12,6.35-.24v-10.19c-.96.12-1.92.24-2.88.24-5.39,0-5.51-1.2-5.51-4.2v-27.69h8.39v-9.59h-8.39v-13.9Z"/>
+  </g>
+  <polygon fill="#FFFFFF" points="233.85 27.14 237.05 27.14 237.05 27.74 235.79 27.74 235.79 31.1 235.1 31.1 235.1 27.74 233.85 27.74 233.85 27.14"/>
+  <polygon fill="#FFFFFF" points="237.5 27.14 238.47 27.14 239.56 30.24 239.58 30.24 240.64 27.14 241.6 27.14 241.6 31.1 240.94 31.1 240.94 28.05 240.93 28.05 239.84 31.1 239.27 31.1 238.17 28.05 238.16 28.05 238.16 31.1 237.5 31.1 237.5 27.14"/>
+  <g>
+    <path fill="#FFFFFF" d="M397.84,87.93h1.6v5.68c.01.4.05.75.12,1.06.07.31.2.57.39.77.19.21.46.36.8.47.34.1.79.16,1.35.16.24,0,.47-.01.69-.04.22-.02.45-.05.69-.07v-1.64c-.15.04-.3.06-.45.06-.15,0-.3,0-.45,0-.24,0-.42-.03-.56-.08-.14-.06-.24-.14-.31-.25-.07-.11-.11-.25-.13-.41-.02-.16-.03-.35-.03-.58v-5.14h1.92v-1.58h-1.92v-2.89h-2.12v2.89h-1.6v1.58ZM388.12,95.98h2.12v-5.68c0-.35.06-.68.17-.99s.27-.58.47-.81.44-.41.73-.54c.29-.13.61-.2.97-.2.63,0,1.1.17,1.4.51.3.34.46.89.48,1.65v6.05h2.12v-6.61c0-1.09-.3-1.91-.91-2.46-.61-.55-1.44-.82-2.5-.82-.63,0-1.21.15-1.73.46-.52.3-.94.72-1.27,1.26l-.04-.04v-1.42h-2.01v9.63ZM386.49,91.72c.09-.72.04-1.42-.14-2.1-.18-.68-.47-1.28-.87-1.8s-.9-.94-1.5-1.26c-.6-.32-1.28-.47-2.04-.47s-1.37.14-1.94.41c-.57.27-1.06.64-1.46,1.11-.4.47-.71,1.01-.93,1.62-.22.61-.33,1.26-.33,1.95,0,.75.1,1.43.31,2.05.21.62.51,1.15.91,1.6.4.45.9.8,1.48,1.04.58.25,1.25.37,2.01.37.52,0,1.02-.07,1.5-.21.48-.14.91-.35,1.29-.63.38-.28.71-.62.99-1.03.27-.41.47-.88.58-1.4h-2.01c-.19.53-.47.93-.85,1.2-.38.27-.88.4-1.5.4-.45,0-.83-.08-1.16-.23-.32-.16-.59-.36-.8-.62-.21-.26-.37-.57-.47-.91-.11-.35-.16-.71-.16-1.08h7.08ZM379.42,90.32c.01-.36.08-.7.21-1.01.13-.31.3-.58.52-.81s.48-.41.78-.54c.3-.13.64-.2,1.01-.2s.69.07.98.21c.29.14.54.33.74.56.21.23.37.5.48.81.12.31.19.63.21.97h-4.95ZM376.03,89.57c-.05-.6-.2-1.11-.45-1.55-.25-.44-.57-.79-.96-1.08-.39-.28-.84-.5-1.34-.64-.5-.14-1.03-.22-1.59-.22-.8,0-1.49.13-2.08.4-.59.27-1.08.63-1.48,1.1-.4.47-.7,1.01-.89,1.65-.2.63-.3,1.31-.3,2.03s.1,1.37.31,1.97c.21.61.51,1.13.9,1.57.4.44.88.79,1.46,1.04.58.25,1.24.38,2,.38,1.24,0,2.24-.33,2.99-1,.75-.66,1.23-1.62,1.43-2.88h-2.12c-.1.7-.35,1.24-.75,1.62-.4.38-.92.58-1.54.58-.46,0-.85-.09-1.17-.29-.32-.19-.59-.44-.79-.75-.21-.31-.35-.66-.45-1.06-.09-.4-.14-.79-.14-1.19,0-.73.09-1.33.26-1.78.17-.45.39-.81.65-1.06.26-.25.55-.43.86-.52.31-.09.6-.14.88-.14.6,0,1.09.15,1.48.46.39.31.63.76.72,1.35h2.12ZM362.99,92.74c0,.34-.08.62-.24.85-.16.23-.36.42-.6.57-.24.15-.5.25-.77.32-.27.06-.53.09-.76.09-.19,0-.39-.02-.62-.06-.23-.04-.44-.1-.63-.2-.19-.09-.36-.22-.49-.38-.14-.16-.21-.36-.21-.6,0-.27.05-.51.14-.7.09-.19.22-.35.38-.47.16-.12.35-.21.56-.28.21-.07.43-.12.65-.16.47-.09.94-.15,1.42-.19.47-.04.87-.17,1.19-.38v1.58ZM365.11,88.89c0-.51-.11-.94-.34-1.29-.22-.35-.52-.64-.88-.87s-.78-.38-1.24-.48c-.46-.1-.93-.15-1.4-.15-.54,0-1.06.05-1.57.15-.51.1-.97.27-1.37.52-.4.25-.74.58-1,.99-.26.41-.41.93-.45,1.55h2.12c.05-.52.27-.91.65-1.15.38-.25.88-.37,1.47-.37.21,0,.44.02.67.05.24.03.45.09.64.19.19.09.35.23.48.4.13.17.2.4.2.67,0,.31-.08.54-.23.7-.16.16-.37.27-.63.34-.27.07-.57.13-.92.16-.35.03-.72.08-1.1.16-.45.05-.89.12-1.33.21-.44.09-.84.25-1.19.46-.35.21-.64.5-.86.88s-.33.86-.33,1.45c0,.47.09.88.27,1.24.18.35.42.65.73.88.3.23.66.4,1.05.52.4.12.81.18,1.25.18.57,0,1.16-.09,1.78-.28.62-.19,1.13-.48,1.56-.89.09.43.27.74.56.91.28.17.65.26,1.08.26.09,0,.19,0,.32-.02.12-.01.25-.03.37-.06.12-.03.25-.05.36-.08.12-.03.21-.06.29-.08v-1.47c-.11.03-.21.04-.3.04h-.22c-.2,0-.33-.06-.4-.17s-.1-.3-.1-.56v-4.95ZM349.87,87.93h1.6v5.68c.01.4.05.75.12,1.06.07.31.2.57.39.77.19.21.46.36.8.47.34.1.79.16,1.35.16.24,0,.47-.01.69-.04.22-.02.45-.05.69-.07v-1.64c-.15.04-.3.06-.45.06-.15,0-.3,0-.45,0-.24,0-.42-.03-.56-.08-.14-.06-.24-.14-.31-.25-.07-.11-.11-.25-.13-.41-.02-.16-.03-.35-.03-.58v-5.14h1.92v-1.58h-1.92v-2.89h-2.12v2.89h-1.6v1.58ZM346.43,92.74c0,.34-.08.62-.24.85-.16.23-.36.42-.6.57-.24.15-.5.25-.77.32-.27.06-.53.09-.76.09-.19,0-.39-.02-.63-.06-.23-.04-.44-.1-.63-.2-.19-.09-.36-.22-.49-.38-.14-.16-.2-.36-.2-.6,0-.27.05-.51.14-.7.09-.19.22-.35.38-.47.16-.12.35-.21.56-.28.21-.07.43-.12.65-.16.47-.09.94-.15,1.42-.19.47-.04.87-.17,1.19-.38v1.58ZM348.55,88.89c0-.51-.11-.94-.34-1.29-.22-.35-.52-.64-.88-.87-.37-.22-.78-.38-1.24-.48-.46-.1-.93-.15-1.4-.15-.53,0-1.06.05-1.57.15-.51.1-.97.27-1.37.52-.4.25-.74.58-1,.99-.26.41-.41.93-.45,1.55h2.12c.05-.52.27-.91.65-1.15.38-.25.88-.37,1.47-.37.21,0,.44.02.67.05.24.03.45.09.64.19.19.09.35.23.48.4.13.17.19.4.19.67,0,.31-.08.54-.23.7-.16.16-.37.27-.63.34-.27.07-.57.13-.92.16s-.71.08-1.1.16c-.45.05-.89.12-1.33.21-.44.09-.84.25-1.19.46-.35.21-.64.5-.86.88-.22.37-.33.86-.33,1.45,0,.47.09.88.27,1.24.18.35.42.65.73.88s.66.4,1.05.52c.4.12.81.18,1.25.18.57,0,1.16-.09,1.78-.28.61-.19,1.13-.48,1.55-.89.09.43.27.74.56.91s.65.26,1.08.26c.09,0,.19,0,.32-.02.12-.01.25-.03.37-.06.12-.03.25-.05.36-.08.12-.03.21-.06.29-.08v-1.47c-.11.03-.21.04-.3.04h-.22c-.2,0-.33-.06-.4-.17-.07-.11-.1-.3-.1-.56v-4.95ZM329.66,84.58h2.29c.91,0,1.65.12,2.23.36.58.24,1.03.58,1.36,1.01.33.43.55.93.67,1.51.12.58.18,1.2.18,1.87s-.06,1.29-.18,1.87c-.12.58-.34,1.08-.67,1.51-.33.43-.78.76-1.36,1.01-.58.24-1.32.36-2.23.36h-2.29v-9.5ZM327.33,95.98h5.51c1.02,0,1.9-.17,2.65-.52.75-.35,1.35-.82,1.82-1.42s.82-1.31,1.05-2.11c.23-.81.34-1.67.34-2.59s-.11-1.78-.34-2.59c-.23-.81-.58-1.51-1.05-2.11-.47-.6-1.08-1.08-1.82-1.42-.75-.35-1.63-.52-2.65-.52h-5.51v13.3ZM319.73,91.21h-1.68v-8.27h-2.01l-5.59,7.84v2.11h5.59v3.09h2.01v-3.09h1.68v-1.68ZM316.01,85.48h.04v5.74h-3.95l3.91-5.74ZM295.99,89.99c.09-.42.25-.79.47-1.12.22-.33.5-.6.84-.8.34-.21.76-.31,1.26-.31.82,0,1.47.3,1.95.89.48.6.72,1.43.72,2.5,0,.42-.05.84-.16,1.24-.11.4-.27.77-.48,1.09-.22.32-.5.58-.84.78-.34.2-.75.3-1.22.3s-.86-.09-1.19-.28c-.34-.19-.61-.43-.83-.75-.22-.31-.38-.66-.48-1.06-.11-.4-.16-.8-.16-1.21,0-.44.05-.86.14-1.28M303.26,82.68h-2.12v4.92h-.04c-.16-.26-.36-.49-.61-.68s-.51-.35-.79-.47c-.29-.12-.58-.21-.89-.27-.31-.06-.62-.08-.91-.08-.52,0-1.03.1-1.54.29-.5.19-.95.49-1.34.9-.39.41-.71.93-.94,1.57-.24.63-.35,1.38-.35,2.25,0,.72.09,1.39.28,2.02.19.63.47,1.17.84,1.63.37.46.84.82,1.41,1.09.57.27,1.23.4,1.98.4.61,0,1.19-.12,1.73-.36.55-.24.96-.64,1.25-1.2h.04v1.3h2.01v-13.3ZM292.57,91.72c.09-.72.04-1.42-.14-2.1-.18-.68-.47-1.28-.87-1.8-.4-.52-.9-.94-1.5-1.26-.6-.32-1.28-.47-2.04-.47s-1.37.14-1.94.41c-.57.27-1.06.64-1.46,1.11-.4.47-.72,1.01-.93,1.62-.22.61-.33,1.26-.33,1.95,0,.75.1,1.43.31,2.05.21.62.51,1.15.91,1.6.4.45.9.8,1.48,1.04.58.25,1.26.37,2.01.37.52,0,1.02-.07,1.5-.21.48-.14.91-.35,1.29-.63.38-.28.71-.62.99-1.03.27-.41.47-.88.58-1.4h-2.01c-.19.53-.47.93-.85,1.2-.38.27-.88.4-1.5.4-.45,0-.83-.08-1.16-.23-.32-.16-.59-.36-.8-.62-.21-.26-.37-.57-.47-.91-.11-.35-.16-.71-.16-1.08h7.08ZM285.49,90.32c.01-.36.08-.7.21-1.01.13-.31.3-.58.52-.81s.48-.41.78-.54c.3-.13.64-.2,1.01-.2s.69.07.98.21c.29.14.54.33.75.56.2.23.37.5.48.81.12.31.19.63.22.97h-4.96ZM276.66,87.93h1.6v5.68c.01.4.05.75.12,1.06.07.31.2.57.39.77.19.21.46.36.8.47.34.1.79.16,1.35.16.24,0,.47-.01.69-.04.22-.02.45-.05.69-.07v-1.64c-.15.04-.3.06-.45.06-.15,0-.3,0-.45,0-.24,0-.42-.03-.56-.08-.14-.06-.24-.14-.31-.25-.07-.11-.11-.25-.13-.41-.02-.16-.03-.35-.03-.58v-5.14h1.92v-1.58h-1.92v-2.89h-2.12v2.89h-1.6v1.58ZM273.59,92.74c0,.34-.08.62-.24.85-.16.23-.36.42-.61.57-.24.15-.5.25-.77.32-.27.06-.53.09-.76.09-.19,0-.39-.02-.62-.06-.23-.04-.44-.1-.63-.2-.19-.09-.36-.22-.49-.38-.14-.16-.2-.36-.2-.6,0-.27.05-.51.14-.7.09-.19.22-.35.38-.47.16-.12.35-.21.56-.28.21-.07.43-.12.65-.16.47-.09.94-.15,1.42-.19.47-.04.87-.17,1.19-.38v1.58ZM275.71,88.89c0-.51-.11-.94-.33-1.29-.22-.35-.52-.64-.88-.87-.37-.22-.78-.38-1.24-.48-.46-.1-.92-.15-1.4-.15-.53,0-1.06.05-1.56.15-.51.1-.97.27-1.37.52-.4.25-.74.58-1,.99-.26.41-.41.93-.45,1.55h2.12c.05-.52.27-.91.65-1.15.38-.25.88-.37,1.47-.37.21,0,.43.02.67.05.24.03.45.09.64.19.19.09.35.23.48.4.13.17.2.4.2.67,0,.31-.08.54-.23.7-.16.16-.37.27-.63.34-.27.07-.57.13-.92.16s-.71.08-1.1.16c-.45.05-.89.12-1.33.21-.44.09-.84.25-1.19.46-.35.21-.64.5-.86.88-.22.37-.33.86-.33,1.45,0,.47.09.88.27,1.24.18.35.42.65.73.88.3.23.66.4,1.05.52.4.12.81.18,1.25.18.57,0,1.16-.09,1.78-.28.61-.19,1.13-.48,1.56-.89.09.43.27.74.56.91.29.17.65.26,1.08.26.09,0,.19,0,.32-.02.13-.01.25-.03.37-.06.13-.03.25-.05.36-.08.12-.03.21-.06.29-.08v-1.47c-.11.03-.21.04-.3.04h-.22c-.2,0-.33-.06-.4-.17-.07-.11-.1-.3-.1-.56v-4.95ZM257.16,84.58h3.78c.3,0,.59.03.87.07.28.05.53.15.75.3.22.15.39.36.51.62.12.27.19.61.19,1.03,0,.71-.19,1.24-.58,1.59-.38.35-.95.53-1.7.53h-3.82v-4.15ZM254.83,95.98h2.33v-5.48h3.43c.53,0,.97.07,1.31.2.34.14.61.35.81.64.2.29.34.66.41,1.1.07.44.11.97.11,1.57,0,.32.02.66.05,1.01.03.35.13.66.31.95h2.5c-.25-.27-.43-.73-.55-1.37-.12-.64-.18-1.35-.18-2.13,0-.52-.07-.96-.2-1.3-.13-.35-.3-.63-.49-.85-.2-.22-.41-.38-.64-.47-.23-.1-.44-.16-.64-.19v-.04c.11-.04.29-.11.53-.22.24-.11.49-.29.74-.55.25-.25.47-.59.65-1.01.19-.42.28-.94.28-1.57,0-1.13-.37-2.01-1.1-2.64-.73-.63-1.83-.95-3.3-.95h-6.35v13.3Z"/>
+    <path fill="#FFFFFF" d="M367.46,63.29h1.6v5.68c.01.4.05.75.12,1.06.07.31.2.57.39.77.19.21.46.36.8.47.34.1.79.16,1.35.16.24,0,.47-.01.69-.04.22-.02.45-.05.69-.07v-1.64c-.15.04-.3.06-.45.06-.15,0-.3,0-.45,0-.24,0-.42-.03-.56-.08-.14-.06-.24-.14-.31-.25-.07-.11-.11-.25-.13-.41-.02-.16-.03-.35-.03-.58v-5.14h1.92v-1.58h-1.92v-2.89h-2.12v2.89h-1.6v1.58ZM358.24,68.24c.01.57.13,1.07.34,1.48s.52.76.89,1.04c.38.28.83.49,1.34.62.51.14,1.08.21,1.69.21.5,0,1-.06,1.51-.17.51-.11.97-.29,1.39-.54.42-.25.75-.57,1.02-.97.26-.4.39-.88.39-1.45,0-.47-.09-.87-.27-1.19-.18-.32-.42-.59-.71-.8-.29-.21-.62-.38-1-.5-.37-.13-.75-.23-1.14-.32-.4-.09-.78-.17-1.15-.24s-.71-.16-1-.27c-.29-.11-.53-.24-.71-.4-.18-.16-.27-.37-.27-.63,0-.21.06-.38.19-.51.12-.13.28-.23.46-.3.18-.07.37-.11.58-.14.21-.03.38-.04.53-.04.47,0,.89.09,1.26.26.37.17.6.52.7,1.02h2.22c-.06-.53-.22-.99-.46-1.37-.24-.38-.55-.69-.91-.92-.37-.24-.78-.41-1.23-.51-.45-.11-.93-.16-1.42-.16-.44,0-.89.04-1.37.13-.48.09-.91.24-1.3.46-.39.22-.71.5-.97.86-.25.35-.38.79-.38,1.31,0,.48.09.89.26,1.22.17.33.41.6.7.81.29.21.62.38.99.5.37.12.75.23,1.15.32.38.09.76.17,1.14.24s.7.16,1,.27c.29.11.53.25.72.42.19.17.28.4.3.67.01.27-.05.49-.2.66-.14.17-.33.29-.55.38-.22.09-.46.15-.72.18-.25.03-.48.05-.68.05-.57,0-1.06-.12-1.47-.37-.41-.25-.65-.68-.71-1.3h-2.12ZM357.14,67.07c.09-.72.04-1.42-.14-2.1s-.47-1.28-.87-1.8c-.4-.52-.9-.94-1.5-1.26-.6-.32-1.28-.47-2.04-.47s-1.37.14-1.94.41c-.57.27-1.06.64-1.46,1.11-.4.47-.71,1.01-.93,1.62-.22.62-.33,1.26-.33,1.95,0,.75.1,1.43.31,2.05.2.62.51,1.15.91,1.6.4.45.9.8,1.48,1.04.58.25,1.25.37,2.01.37.52,0,1.02-.07,1.5-.21.48-.14.91-.35,1.29-.63.38-.28.71-.62.99-1.03.27-.41.47-.88.58-1.4h-2.01c-.19.53-.47.93-.85,1.2-.38.27-.88.4-1.5.4-.45,0-.83-.08-1.16-.23-.32-.16-.59-.36-.8-.62-.21-.26-.37-.57-.47-.91-.11-.35-.16-.71-.16-1.08h7.08ZM350.06,65.67c.01-.36.08-.7.22-1.01.13-.31.3-.58.52-.81.22-.23.48-.41.78-.54.3-.13.64-.2,1.02-.2s.69.07.98.21c.29.14.54.33.75.56.2.23.37.5.48.81.12.31.19.63.21.97h-4.96ZM340.4,69.38c-.32-.19-.58-.43-.78-.73-.21-.3-.36-.64-.46-1.02-.1-.38-.15-.77-.15-1.16s.04-.8.13-1.2c.09-.4.23-.76.43-1.08.2-.32.46-.57.78-.77.32-.2.72-.3,1.19-.3s.85.09,1.18.26c.33.17.6.41.8.71.2.3.36.64.46,1.02.1.38.15.78.15,1.19s-.05.82-.14,1.22c-.09.4-.24.76-.45,1.08-.2.32-.47.57-.8.76-.33.19-.73.29-1.2.29-.45,0-.83-.09-1.14-.28M346.26,61.7h-2.12v1.32h-.04c-.27-.55-.66-.95-1.17-1.2-.51-.25-1.07-.38-1.68-.38-.68,0-1.29.13-1.84.39-.54.26-1,.61-1.37,1.05-.37.44-.66.95-.86,1.54-.2.58-.3,1.2-.3,1.84,0,.7.08,1.35.24,1.96.16.61.42,1.15.77,1.61.35.47.8.83,1.34,1.1.54.27,1.2.4,1.97.4.6,0,1.15-.15,1.67-.45.52-.3.92-.71,1.22-1.25h.04v1.47c0,.79-.2,1.4-.6,1.83-.4.42-1.02.63-1.88.63-.27,0-.53-.02-.78-.05-.25-.03-.47-.1-.68-.21-.2-.11-.38-.25-.53-.44-.15-.19-.25-.43-.32-.73h-2.12c.05.56.21,1.03.48,1.42.27.38.61.7,1.01.93.4.24.85.4,1.34.5.49.1.98.15,1.46.15,1.53,0,2.7-.36,3.51-1.07.81-.71,1.22-1.8,1.22-3.25v-9.13ZM330.8,71.34h2.12v-4.58c0-.53.07-1.01.2-1.42.14-.41.32-.76.56-1.03.24-.28.51-.49.83-.63.32-.14.66-.21,1.02-.21.15,0,.3,0,.46.03.16.02.31.04.46.06v-2.05c-.1-.01-.2-.03-.29-.04-.09-.01-.26-.02-.51-.02-.32,0-.64.06-.95.19-.31.13-.59.29-.85.49-.25.2-.47.43-.65.68-.18.25-.3.5-.36.76h-.04v-1.86h-1.99v9.63ZM326.38,68.09c0,.34-.08.62-.24.85-.16.23-.36.42-.61.57-.24.15-.5.25-.77.32s-.53.09-.76.09c-.19,0-.39-.02-.62-.06-.23-.04-.44-.1-.63-.2-.19-.09-.36-.22-.49-.38-.14-.16-.2-.36-.2-.6,0-.27.05-.51.14-.7.09-.19.22-.35.38-.47.16-.12.35-.21.56-.28.21-.07.43-.12.65-.16.47-.09.94-.15,1.42-.19.47-.04.87-.17,1.19-.38v1.58ZM328.51,64.24c0-.51-.11-.94-.34-1.29-.22-.35-.52-.64-.88-.87-.37-.22-.78-.38-1.24-.48-.46-.1-.93-.15-1.4-.15-.53,0-1.06.05-1.57.15-.51.1-.97.27-1.37.52-.4.25-.74.58-1,.99-.26.41-.41.93-.45,1.55h2.12c.05-.52.27-.91.65-1.15.38-.25.88-.37,1.47-.37.21,0,.44.02.67.05.24.03.45.09.64.19.19.09.35.23.48.4.13.17.19.4.19.67,0,.31-.08.54-.23.7-.16.16-.37.27-.63.34s-.57.13-.92.16c-.35.03-.71.08-1.1.16-.45.05-.89.12-1.33.21-.44.09-.84.25-1.19.46-.35.21-.64.5-.86.88-.22.37-.33.86-.33,1.45,0,.47.09.88.27,1.24.18.35.42.65.73.88.3.23.66.4,1.05.52.4.12.81.18,1.25.18.57,0,1.16-.09,1.78-.28.61-.19,1.13-.48,1.55-.89.09.43.27.74.56.91.29.17.65.26,1.08.26.09,0,.19,0,.32-.02.12-.01.25-.03.37-.06s.25-.05.36-.08c.12-.03.22-.06.29-.08v-1.47c-.11.03-.21.04-.3.04h-.22c-.2,0-.33-.06-.4-.17-.07-.11-.1-.3-.1-.56v-4.95ZM310.04,71.34h9.09v-2.01h-6.76v-11.29h-2.33v13.3ZM294.38,68.24c.01.57.13,1.07.35,1.48s.51.76.89,1.04c.38.28.82.49,1.34.62.52.14,1.08.21,1.69.21.5,0,1-.06,1.51-.17.51-.11.97-.29,1.39-.54.42-.25.75-.57,1.01-.97.26-.4.39-.88.39-1.45,0-.47-.09-.87-.27-1.19-.18-.32-.42-.59-.71-.8-.29-.21-.62-.38-1-.5-.37-.13-.75-.23-1.14-.32-.4-.09-.78-.17-1.15-.24-.37-.07-.71-.16-1-.27-.29-.11-.53-.24-.71-.4-.18-.16-.27-.37-.27-.63,0-.21.06-.38.19-.51.12-.13.28-.23.46-.3.18-.07.37-.11.58-.14s.38-.04.53-.04c.47,0,.89.09,1.26.26.37.17.6.52.7,1.02h2.22c-.06-.53-.21-.99-.46-1.37-.24-.38-.55-.69-.91-.92-.37-.24-.78-.41-1.23-.51-.45-.11-.93-.16-1.42-.16-.44,0-.89.04-1.37.13-.48.09-.91.24-1.3.46-.39.22-.71.5-.97.86-.25.35-.38.79-.38,1.31,0,.48.09.89.26,1.22.17.33.41.6.7.81.29.21.62.38.99.5.37.12.75.23,1.15.32.38.09.76.17,1.14.24s.7.16,1,.27c.29.11.53.25.72.42.19.17.29.4.3.67.01.27-.05.49-.19.66-.14.17-.33.29-.55.38-.22.09-.46.15-.72.18-.25.03-.48.05-.68.05-.57,0-1.06-.12-1.47-.37-.41-.25-.65-.68-.71-1.3h-2.12ZM291.42,63.29c.72-.1,1.29-.4,1.7-.9.42-.5.62-1.11.62-1.83v-2.52h-2.33v2.52h1.14c0,.41-.08.77-.23,1.09-.16.32-.46.51-.9.57v1.08ZM287.06,68.09c0,.34-.08.62-.24.85s-.36.42-.6.57c-.24.15-.5.25-.77.32-.27.06-.53.09-.76.09-.19,0-.39-.02-.62-.06-.23-.04-.44-.1-.63-.2-.19-.09-.36-.22-.49-.38-.14-.16-.21-.36-.21-.6,0-.27.05-.51.14-.7.09-.19.22-.35.38-.47.16-.12.35-.21.56-.28.21-.07.43-.12.65-.16.47-.09.94-.15,1.42-.19.47-.04.87-.17,1.19-.38v1.58ZM289.18,64.24c0-.51-.11-.94-.34-1.29-.22-.35-.52-.64-.88-.87-.37-.22-.78-.38-1.24-.48-.46-.1-.93-.15-1.4-.15-.54,0-1.06.05-1.57.15-.51.1-.97.27-1.37.52-.4.25-.74.58-1,.99-.26.41-.41.93-.45,1.55h2.12c.05-.52.27-.91.65-1.15.38-.25.88-.37,1.47-.37.21,0,.44.02.67.05.24.03.45.09.64.19.19.09.35.23.48.4.13.17.2.4.2.67,0,.31-.08.54-.23.7-.16.16-.37.27-.63.34-.27.07-.57.13-.92.16-.35.03-.71.08-1.1.16-.45.05-.89.12-1.33.21-.44.09-.84.25-1.19.46-.35.21-.64.5-.86.88-.22.37-.33.86-.33,1.45,0,.47.09.88.27,1.24.18.35.42.65.73.88.3.23.66.4,1.05.52.4.12.81.18,1.25.18.57,0,1.16-.09,1.78-.28.62-.19,1.13-.48,1.56-.89.09.43.27.74.56.91.28.17.65.26,1.08.26.09,0,.19,0,.32-.02.12-.01.25-.03.37-.06s.25-.05.36-.08c.12-.03.21-.06.29-.08v-1.47c-.11.03-.21.04-.3.04h-.22c-.2,0-.33-.06-.4-.17-.07-.11-.1-.3-.1-.56v-4.95ZM276.68,71.34h2.12v-9.63h-2.12v9.63ZM276.68,60.05h2.12v-2.01h-2.12v2.01ZM266.44,68.24c.01.57.13,1.07.35,1.48.22.42.51.76.89,1.04.38.28.82.49,1.34.62.52.14,1.08.21,1.69.21.5,0,1-.06,1.51-.17.51-.11.97-.29,1.39-.54.42-.25.75-.57,1.01-.97.26-.4.39-.88.39-1.45,0-.47-.09-.87-.27-1.19-.18-.32-.42-.59-.71-.8-.29-.21-.62-.38-1-.5-.37-.13-.75-.23-1.14-.32-.4-.09-.78-.17-1.16-.24-.37-.07-.7-.16-1-.27-.29-.11-.53-.24-.71-.4-.18-.16-.27-.37-.27-.63,0-.21.06-.38.19-.51.12-.13.28-.23.46-.3.18-.07.37-.11.58-.14.2-.03.38-.04.53-.04.47,0,.89.09,1.26.26.37.17.6.52.7,1.02h2.22c-.06-.53-.21-.99-.46-1.37-.24-.38-.55-.69-.91-.92-.37-.24-.78-.41-1.23-.51-.45-.11-.93-.16-1.43-.16-.43,0-.89.04-1.37.13-.48.09-.91.24-1.3.46-.39.22-.71.5-.97.86-.25.35-.38.79-.38,1.31,0,.48.09.89.26,1.22.17.33.41.6.7.81.29.21.62.38.99.5.37.12.75.23,1.15.32.38.09.76.17,1.14.24s.7.16,1,.27c.29.11.53.25.72.42.19.17.29.4.3.67.01.27-.05.49-.19.66-.14.17-.33.29-.55.38-.22.09-.46.15-.72.18-.25.03-.48.05-.68.05-.57,0-1.06-.12-1.47-.37-.41-.25-.65-.68-.71-1.3h-2.12ZM259.58,60.33h.06l1.99,5.72h-4.06l2.01-5.72ZM253.29,71.34h2.4l1.25-3.52h5.31l1.25,3.52h2.5l-5.12-13.3h-2.48l-5.1,13.3Z"/>
+    <path fill="#FFFFFF" d="M415.3,95.98h2.12v-4.58c0-.53.07-1.01.21-1.42.14-.41.32-.76.56-1.03.24-.28.51-.49.83-.63.32-.14.66-.21,1.02-.21.15,0,.3,0,.46.03.16.02.31.04.46.06v-2.05c-.1-.01-.2-.03-.29-.04-.09-.01-.26-.02-.51-.02-.32,0-.64.06-.95.19-.31.13-.59.29-.85.49-.25.2-.47.43-.65.68-.18.25-.3.5-.36.76h-.04v-1.86h-1.99v9.63Z"/>
+    <path fill="#FFFFFF" d="M413.7,91.72c.09-.72.04-1.42-.14-2.1-.18-.68-.47-1.28-.87-1.8-.4-.52-.9-.94-1.5-1.26-.6-.32-1.28-.47-2.04-.47s-1.37.14-1.94.41c-.57.27-1.06.64-1.46,1.11-.4.47-.72,1.01-.93,1.62-.22.61-.33,1.26-.33,1.95,0,.75.1,1.43.31,2.05.21.62.51,1.16.91,1.6.4.45.9.79,1.48,1.04.58.25,1.26.37,2.01.37.52,0,1.02-.07,1.5-.21s.91-.35,1.29-.63c.38-.28.71-.62.99-1.03.27-.41.47-.88.58-1.4h-2.01c-.19.53-.47.94-.85,1.2-.38.27-.88.4-1.5.4-.45,0-.83-.08-1.16-.23-.32-.16-.59-.36-.8-.62-.21-.26-.37-.57-.47-.91-.11-.35-.16-.71-.16-1.08h7.08ZM406.62,90.32c.01-.36.08-.69.21-1.01.13-.31.3-.58.52-.81.22-.23.48-.41.78-.54.3-.13.64-.2,1.01-.2s.69.07.98.21c.29.14.54.33.75.56.2.23.37.5.48.81.12.31.19.63.22.97h-4.96Z"/>
+  </g>
+</svg></a>
+    <ul class="menu"><li class="dd"><a class="ddt" href="/data-centers-in-india/" target="_blank" rel="noopener">Datacenters <span aria-hidden="true">▾</span></a><div class="ddm"><div class="ddc"><p>Datacenter locations</p><a href="/data-centers-in-india/mumbai/" target="_blank" rel="noopener">Mumbai DC</a><a href="/data-centers-in-india/hyderabad/" target="_blank" rel="noopener">Hyderabad DC</a><a href="/data-centers-in-india/chennai/" target="_blank" rel="noopener">Chennai DC</a><a href="/data-centers-in-india/noida/" target="_blank" rel="noopener">Noida DC</a><a href="/data-centers-in-india/bangalore/" target="_blank" rel="noopener">Bengaluru DC</a><a href="/data-centers-in-india/kolkata/" target="_blank" rel="noopener">Kolkata DC</a></div><div class="ddc"><p>Hyperscale & edge</p><a href="/data-centers-in-india/hyperscale/" target="_blank" rel="noopener">Hyperscale</a><a href="/edge-data-centers-india/" target="_blank" rel="noopener">Edge DC</a></div></div></li><li class="dd"><a class="ddt" href="/" target="_blank" rel="noopener">Solutions <span aria-hidden="true">▾</span></a><div class="ddm"><div class="ddc"><p>Colocation</p><a href="/data-centers-in-india/colocation-services/" target="_blank" rel="noopener">Colocation Solutions</a></div><div class="ddc"><p>AI Cloud Services</p><a href="/ai-cloud/gpu-private-cloud/" target="_blank" rel="noopener">GPU Private Cloud</a><a href="/ai-cloud/gpu-as-a-service/" target="_blank" rel="noopener">GPU as a Service</a><a href="/ai-cloud/ai-as-a-service/" target="_blank" rel="noopener">AI as a Service</a></div><div class="ddc"><p>Managed Services</p><a href="/managed-services/iaas-infrastructure-as-a-service/" target="_blank" rel="noopener">IaaS</a><a href="/managed-services/cloud-optimize/" target="_blank" rel="noopener">Cloud Optimize</a><a href="/managed-services/security-operations-center-soc-services/" target="_blank" rel="noopener">SOC</a><a href="/managed-services/cloud-services/" target="_blank" rel="noopener">Cloud Services</a></div><div class="ddc"><p>Network Service</p><a href="/network-connectivity-services/cloud-connect/" target="_blank" rel="noopener">Cloud Connect</a><a href="/network-connectivity-services/metro-connect/" target="_blank" rel="noopener">Metro Connect</a><a href="/network-connectivity-services/campus-connect/" target="_blank" rel="noopener">Campus Connect</a><a href="/network-connectivity-services/internet-exchange-connect/" target="_blank" rel="noopener">IX Connect</a><a href="/network-connectivity-services/internet-bandwidth/" target="_blank" rel="noopener">Internet Bandwidth</a><a href="/network-connectivity-services/verified-peering/" target="_blank" rel="noopener">Google VPP</a></div></div></li><li class="dd"><a class="ddt" href="/about/" target="_blank" rel="noopener">Company <span aria-hidden="true">▾</span></a><div class="ddm"><div class="ddc"><p>Company</p><a href="/about/" target="_blank" rel="noopener">About CtrlS</a><a href="/about/leadership-team/" target="_blank" rel="noopener">Leadership Team</a><a href="/newsroom/" target="_blank" rel="noopener">Press</a><a href="/about/careers/" target="_blank" rel="noopener">Careers</a></div><div class="ddc"><p>Responsibility</p><a href="/ehs-initiatives/" target="_blank" rel="noopener">EHS Initiatives</a><a href="/about/esg-sustaiblity-initiatives/" target="_blank" rel="noopener">ESG Initiatives</a><a href="/awards-and-certifications/" target="_blank" rel="noopener">Awards & Certifications</a><a href="/about/csr-initiatives/" target="_blank" rel="noopener">CSR initiatives</a></div></div></li><li><a class="ddt" href="/resources/" target="_blank" rel="noopener">Insights</a></li></ul>
+    <a class="navcta" href="/contact-us/" target="_blank" rel="noopener">CONTACT US <span aria-hidden="true">⟶</span></a>
+  </div>
+</nav>
+
+<!-- 01 · HERO -->
+<section id="hero" class="intro">
+  <canvas id="hall" aria-hidden="true" data-slot="Hero animation – starts digital (GPU tiles), ends physical (AI hall)"></canvas>
+  <div class="shade"></div>
+  <div class="wrap">
+    <div id="heroIntro" aria-hidden="true">
+      <div class="iline" id="il1">AI speaks in <span class="g">tokens.</span></div>
+      <div class="iline" id="il2">Infrastructure speaks in <span class="g">megawatts.</span></div>
+      <div class="iline" id="il3">At scale, both have to <span class="g">move together.</span></div>
+    </div>
+    <div id="heroFinal">
+    <p class="kicker">Asia's largest Rated-4 datacenter network</p>
+    <h1 id="heroH1">Powering the infrastructure behind <span class="g">intelligence.</span></h1>
+    <p class="lead">Rated-4 datacenters and GPU cloud, engineered for AI density, so you can scale AI with confidence.</p>
+    <div class="ctas">
+      <a class="btn" href="/contact-us/" target="_blank" rel="noopener">Talk to an AI infrastructure expert <span class="arrow">→</span></a>
+      <a class="btn-o" href="#campuses">Explore the campuses</a>
+    </div>
+    <div class="stats" id="heroStats"></div>
+    <p class="asof" id="asof"></p>
+    </div>
+  </div>
+  <button id="skipIntro" class="skip">Skip intro</button>
+</section>
+
+<!-- 02 · TRUST -->
+<section id="trust" class="bg-grad lsec" style="padding-bottom:64px">
+  <div class="wrap">
+    <p class="eyebrow rv">Trusted at scale</p>
+    <h2 class="rv">India's most demanding workloads already run here.</h2>
+    <div class="tgrid rv d1" id="trustGrid"></div>
+    <div class="marquee rv d2" data-slot="Client logos – 11 approved brand logo files"><div class="mt" id="logoTrack"></div></div>
+    
+  </div>
+</section>
+
+<!-- 03 · WHO WE BUILD FOR -->
+<section id="build" class="bg-emerald lsec alt">
+  <div class="wrap">
+    <p class="eyebrow rv">Who we build for</p>
+    <h2 class="rv">Four ways to scale AI with CtrlS.</h2>
+    <div class="aud">
+      <a class="acard rv" href="https://www.ctrls.com/white-papers/india-hyperscale-data-center-growth/" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="24" width="10" height="16"/><rect x="17" y="14" width="10" height="26"/><rect x="30" y="4" width="10" height="36"/></svg>
+        <p class="who">Hyperscalers</p>
+        <h3>Capacity that moves with your roadmap.</h3>
+        <p class="proof">Build-to-suit campuses · powered shells</p>
+        <span class="link">A Hyperscaler's Guide to Scaling in India <span class="arrow">→</span></span>
+      </a>
+      <a class="acard rv d1" href="https://www.ctrls.com/white-papers/ai-rack-planning-high-density/" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="10" width="24" height="24"/><rect x="16" y="16" width="12" height="12"/><path d="M15 4v6M22 4v6M29 4v6M15 34v6M22 34v6M29 34v6M4 15h6M4 22h6M4 29h6M34 15h6M34 22h6M34 29h6"/></svg>
+        <p class="who">Neoclouds &amp; AI labs</p>
+        <h3>Density that makes every GPU count.</h3>
+        <p class="proof">Liquid + immersion cooling · GPU as a Service</p>
+        <span class="link">30–100 kW Rack Planning for AI Workloads <span class="arrow">→</span></span>
+      </a>
+      <a class="acard rv d2" href="https://www.ctrls.com/white-papers/cloud-optimization-ai-era/" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="6" width="28" height="34"/><path d="M14 13h4M26 13h4M14 21h4M26 21h4M14 29h4M26 29h4M19 40v-6h6v6"/></svg>
+        <p class="who">Enterprises</p>
+        <h3>Private AI on infrastructure you control.</h3>
+        <p class="proof">GPU Private Cloud · 50% lower TCO</p>
+        <span class="link">Cloud Optimization in the AI Era <span class="arrow">→</span></span>
+      </a>
+      <a class="acard rv d3" href="https://www.ctrls.com/white-papers/dpdp-2025-rules-india-cxo-playbook/" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="5" width="34" height="34"/><path d="M22 31s-8-7-8-13a8 8 0 0116 0c0 6-8 13-8 13z"/><circle cx="22" cy="18" r="3"/></svg>
+        <p class="who">Regulated &amp; sovereign</p>
+        <h3>Sovereign AI, with data kept in India.</h3>
+        <p class="proof">In-India campuses · 9-zone security</p>
+        <span class="link">DPDP 2025: From Regulation to Infrastructure Execution <span class="arrow">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · SOLUTIONS -->
+<section id="solutions" class="bg-grad2 lsec">
+  <div class="wrap">
+    <p class="eyebrow rv">Solutions</p>
+    <h2 class="rv">Everything you need, from a rack to a campus.</h2>
+    <div class="tabs rv d1">
+      <div class="tablist" role="tablist" aria-label="Solutions" id="solTabs"></div>
+      <div id="solPanels"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · DEPLOYMENT SPEED -->
+<section id="speed" class=" lsec alt">
+  <div class="wrap">
+    <p class="eyebrow rv">Deployment speed</p>
+    <h2 class="rv">Deploy at the speed of AI demand.</h2>
+    <p class="lead rv">Start with a rack. Scale to a campus. Same provider, same Rated-4 standard.</p>
+    <div class="ladder rv" id="ladder">
+      <div class="rung"><svg class="rico" style="width:44px;height:44px" viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="12" width="20" height="40"/><path d="M22 22h20M22 32h20M22 42h20"/></svg><div class="bar" style="width:25%"></div><p class="k">01</p><h3>Racks &amp; cages</h3><p>Rack space and caged racks to start fast.</p></div>
+      <div class="rung"><svg class="rico" style="width:56px;height:56px" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="20" width="12" height="32"/><rect x="20" y="20" width="12" height="32"/><rect x="34" y="20" width="12" height="32"/><rect x="48" y="20" width="12" height="32"/><path d="M2 56h60"/></svg><div class="bar" style="width:50%"></div><p class="k">02</p><h3>Dedicated hall or floor</h3><p>Your own hall, inside a Rated-4 building.</p></div>
+      <div class="rung"><svg class="rico" style="width:68px;height:68px" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 56V22l26-12 26 12v34z"/><path d="M2 56h60M26 56V40h12v16"/></svg><div class="bar" style="width:75%"></div><p class="k">03</p><h3>Powered shell</h3><p>Power and structure ready for your fit-out.</p></div>
+      <div class="rung"><svg class="rico" style="width:80px;height:80px" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="30" width="16" height="26"/><rect x="22" y="14" width="18" height="42"/><rect x="42" y="22" width="18" height="34"/><path d="M2 56h60M27 22h8M27 30h8M27 38h8M47 30h8M47 38h8"/></svg><div class="bar" style="width:100%"></div><p class="k">04</p><h3>Build-to-suit campus</h3><p>Dedicated buildings designed to your spec.</p></div>
+    </div>
+    <div class="speedrow rv">
+      <span class="big">2X</span>
+      <p style="font-size:22px;font-weight:700;max-width:380px">faster delivery, from first conversation to ready capacity.</p>
+      <a class="btn" href="/contact-us/" target="_blank" rel="noopener" style="margin-left:auto">Plan your deployment <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · CAMPUSES + FOOTPRINT -->
+<section id="campuses" class="lsec">
+  <div class="wrap">
+    <p class="eyebrow rv">Footprint</p>
+    <h2 class="rv">All 19 datacenters on one map, led by two AI flagships.</h2>
+    <div class="camp rv d1">
+      <div class="mapbox"><svg id="map" viewBox="0 0 600 560" role="img" aria-label="CtrlS datacenter network across India"></svg>
+        <div class="mapleg"><span><i style="background:var(--forest)"></i>Datacenter</span><span><i style="background:var(--seafoam)"></i>Edge</span><span><i style="border:1.5px solid var(--seafoam)"></i>Upcoming</span></div>
+      </div>
+      <div class="cityp" id="cityPanel" aria-live="polite"></div>
+    </div>
+    <div class="flag2">
+      <div class="fcard rv">
+        <div><p class="who">AI flagship · Mumbai</p><h3>Mumbai Datacenter Campus</h3><p class="muted" style="font-size:15px">Up to 700 MW IT load · 13 datacenter buildings · access to 9 cable landing stations</p><a class="link" href="/data-centers-in-india/mumbai/" target="_blank" rel="noopener" style="margin-top:14px">Explore Mumbai <span class="arrow">→</span></a></div>
+        <div class="img imgbox"><img class="ph" src="https://cdn.stagingctrls.com/images/home/mumbai-dc.png" alt="Mumbai Datacenter Campus" loading="lazy" onerror="this.classList.add('broken')"></div>
+      </div>
+      <div class="fcard rv d1">
+        <div><p class="who">AI flagship · Hyderabad</p><h3>Chandanvelly Campus</h3><p class="muted" style="font-size:15px">6 DC buildings · 612 MW · upcoming</p><a class="link" href="/data-centers-in-india/hyderabad/" target="_blank" rel="noopener" style="margin-top:14px">Explore Hyderabad <span class="arrow">→</span></a></div>
+        <div class="img imgbox"><img class="ph" src="https://cdn.stagingctrls.com/files/ctrls-datacenter-chandanvelly.jpg" alt="Chandanvelly Datacenter Campus" loading="lazy" onerror="this.classList.add('broken')"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · SEVEN THINGS + LAB -->
+<section id="seven" class=" lsec alt">
+  <div class="wrap">
+    <p class="eyebrow rv">The evaluation guide</p>
+    <h2 class="rv">Seven things a datacenter must get right. Here's how we do each.</h2>
+    <div class="chips rv d1" role="tablist" aria-label="Seven things" id="sevTabs"></div>
+    <div class="sev rv d2">
+      <div class="sevcopy" id="sevCopy" aria-live="polite"></div>
+      
+    </div>
+    <div class="cdiff rv">
+      <p class="eyebrow" style="margin-top:56px">Check the difference</p>
+      <div class="ctabs" role="tablist" aria-label="Check the difference">
+        <button role="tab" id="ctAI" aria-controls="pAI" aria-selected="true" class="on">AI-ready</button>
+        <button role="tab" id="ctR4" aria-controls="pR4" aria-selected="false" tabindex="-1">Rated-4</button>
+      </div>
+      <div id="pAI" role="tabpanel" aria-labelledby="ctAI" class="aibox">
+        <p class="lt">Check the difference with AI-ready</p>
+        <h3 class="aih">Will your AI workload fit?</h3>
+        <p class="muted" style="margin-top:6px;max-width:720px">AI runs on GPU servers that need far more power and cooling than everyday IT. Pick a workload, or drag the slider, to see what it needs and who can host it.</p>
+        <div class="ai-chips" role="group" aria-label="Workloads" id="aiChips"></div>
+        <div class="ai-slider"><div class="ai-shead"><label for="aiKw">Power per server rack: drag to compare</label><span class="ai-lk"><i></i>Air cooling limit, about 35 kW</span></div><div class="ai-trk"><div class="ai-track" id="aiTrack"></div><div class="ai-fill" id="aiFill"></div><div class="ai-mark" id="aiMark"></div><input id="aiKw" type="range" min="5" max="250" step="1" value="10"></div><div class="ai-scale"><span>5 kW</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250 kW</span></div></div>
+        <div class="ai-grid">
+          <div class="ai-rackwrap">
+            <div class="ai-kw"><span id="aiKwv">10</span><small>kW</small></div><p class="ai-kwl">per server rack</p>
+            <div class="ai-rack" id="aiRack" aria-hidden="true"></div>
+            <p class="ai-wl" id="aiWl"></p><p class="ai-wd" id="aiWd"></p>
+          </div>
+          <div>
+            
+            <div class="ai-cool" aria-live="polite"><svg viewBox="0 0 64 64" id="aiCico"></svg><div><h4 id="aiCh"></h4><p id="aiCp"></p></div></div>
+            <div class="ai-cmp" aria-live="polite">
+              <div class="ai-res" id="aiRT"><p class="who">Typical datacenter</p><p class="v" id="aiVT"></p><p id="aiPT"></p></div>
+              <div class="ai-res ok" id="aiRC"><p class="who">CtrlS AI-ready halls</p><p class="v" id="aiVC"></p><p id="aiPC"></p></div>
+            </div>
+            <p class="ai-src">Industry ranges from CtrlS articles: <a href="https://www.ctrls.com/blogs-7-questions-choosing-ai-ready-datacenter/" target="_blank" rel="noopener">7 Questions to Ask Before Choosing an AI-Ready Datacenter</a> and <a href="https://www.ctrls.com/blogs-ai-factories-vs-traditional-datacenters-architecture/" target="_blank" rel="noopener">AI Factories vs. Traditional Datacenters</a>.</p>
+          </div>
+        </div>
+      </div>
+    <div class="lab2" id="pR4" role="tabpanel" aria-labelledby="ctR4" hidden aria-label="Power failure simulator">
+      <div class="labhead">
+        <div style="max-width:640px"><p class="lt">Check the difference with Rated-4</p><h3>What happens when the power fails?</h3><p class="muted" style="margin-top:6px">Rated-4 is the highest datacenter design rating: every critical power system has a full, independent backup running alongside it. A typical Tier III datacenter has backups for some parts only.</p></div>
+        <div class="labside"><p class="instr">Press "Simulate a power failure" to watch three things go wrong, one after another.</p><div class="labbtns"><button id="drill" class="btn">▶ Simulate a power failure</button><button id="reset" class="btn-o">Reset</button></div></div>
+      </div>
+      <div class="sides"><div class="side" id="sideA"></div><div class="side" id="sideB"></div></div>
+      <div class="lsteps" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="caption" id="cap" aria-live="polite"></p>
+    </div>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px" class="rv">
+      <a class="btn" href="https://www.ctrls.com/white-papers/ai-ready-data-center-playbook/" target="_blank" rel="noopener">Download the AI-Ready Datacenter Playbook <span class="arrow">→</span></a>
+      <a class="btn-o" href="/contact-us/" target="_blank" rel="noopener">Book a campus visit</a>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · SUSTAINABILITY -->
+<section id="sustainability" class="lsec">
+  <div class="wrap">
+    <p class="eyebrow rv">Sustainability</p>
+    <h2 class="rv">Built to scale AI. Designed to waste less.</h2>
+    <div class="ytl rv" id="ytl" aria-label="Sustainability milestones: 2030, expanding to 1 GW renewable power with 135 MW live; 2040, accelerating towards net zero excellence">
+      <div class="ms up" style="--x:77.778%"><b>2040</b><span>Accelerating Towards Net Zero Excellence</span><i></i></div>
+      <div class="yrs" aria-hidden="true"><span class="">2026</span><span class="">2027</span><span class="">2028</span><span class="">2029</span><span class="hl">2030</span><span class="">2031</span><span class="">2032</span><span class="">2033</span><span class="">2034</span><span class="">2035</span><span class="">2036</span><span class="">2037</span><span class="">2038</span><span class="">2039</span><span class="hl">2040</span><span class="">2041</span><span class="">2042</span><span class="">2043</span><span class="">2044</span></div>
+      <div class="ms dn" style="--x:22.222%"><i></i><b>2030</b><span>Expanding to 1 GW renewable power; live 135 MW</span></div>
+    </div>
+  </div>
+  <div class="land rv" aria-hidden="true">
+    <img src="https://cdn.stagingctrls.com/images/home/impact-back-silhoutte.png" alt="" data-d="0.04" loading="lazy" onerror="this.classList.add('broken');this.parentElement.classList.add('fb')">
+    <img src="https://cdn.stagingctrls.com/images/home/impact-back.png" alt="" data-d="0.08" loading="lazy" onerror="this.classList.add('broken')">
+    <img src="https://cdn.stagingctrls.com/images/home/impact-middle.png" alt="" data-d="0.12" loading="lazy" onerror="this.classList.add('broken')">
+    <img src="https://cdn.stagingctrls.com/images/home/impact-front.png" alt="" data-d="0" loading="lazy" onerror="this.classList.add('broken')">
+  </div>
+  <div class="wrap">
+    <div class="sus">
+      <div class="scard rv"><p class="who">GreenVolt</p><p class="n" data-c="sus.greenvolt"></p><p>India's first solar park built and operated by a datacenter company, across 341 acres near Nagpur.</p></div>
+      <div class="scard rv d1"><p class="who">Firsts</p><h3>India's first datacenter with a solar façade</h3><p>LEED Platinum-certified campuses and 80+ energy-efficiency innovations.</p></div>
+      <div class="scard rv d2"><p class="who">Efficiency</p><p class="n" data-c="sus.pue"></p><p>PUE at the Mumbai Datacenter Campus, with 80% liquid cooling.</p></div>
+    </div>
+    <div style="margin-top:40px" class="rv"><a class="btn-o" href="/about/esg-sustaiblity-initiatives/" target="_blank" rel="noopener">Explore our sustainability journey <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- 08 · CUSTOMER STORIES -->
+<section id="stories" class="bg-grad lsec alt">
+  <div class="wrap">
+    <p class="eyebrow rv">Customer stories</p>
+    <h2 class="rv">Proof, in our customers' words.</h2>
+    <div class="cases" id="cases"></div>
+    <div class="rv" style="margin-top:32px"><a class="link" href="/case-studies/" target="_blank" rel="noopener">All customer stories <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- 10 · CERTIFICATIONS & AWARDS -->
+<section id="recognition" class=" lsec">
+  <div class="wrap">
+    <p class="eyebrow rv">Certifications &amp; awards</p>
+    <h2 class="rv">Certified to global standards. Recognised for how we run.</h2>
+    <div class="badges rv d1" id="badges" style="margin-top:56px"></div>
+    <div style="margin-top:36px" class="rv"><a class="btn-o" href="/awards-and-certifications/" target="_blank" rel="noopener">View all certifications &amp; awards <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- 11 · RESOURCES -->
+<section id="resources" class="bg-grad lsec alt">
+  <div class="wrap">
+    <p class="eyebrow rv">Insights &amp; resources</p>
+    <h2 class="rv">Research for every stage of your AI build.</h2>
+    <div class="rtabs rv d1" role="tablist" aria-label="Resource types" id="resTabs"></div>
+    <div class="rgrid" id="resGrid" aria-live="polite"></div>
+    <div style="margin-top:36px" class="rv"><a class="btn-o" href="https://www.ctrls.com/white-papers/" target="_blank" rel="noopener">Explore all resources <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- 12 · LIFE AT CTRLS -->
+<section id="careers" class="lsec" style="padding:88px 0">
+  <div class="wrap careers">
+    <div class="rv">
+      <p class="eyebrow">Life at CtrlS</p>
+      <h2 style="font-size:clamp(30px,3.4vw,44px)">At CtrlS, we're not adapting to the AI era. We're enabling it.</h2>
+      <p class="lead">Eight-time Great Place to Work® certified, with a culture built on support, growth and mutual respect.</p>
+      <div style="margin-top:28px"><a class="btn" href="/contact-us/" target="_blank" rel="noopener">Join CtrlS <span class="arrow">→</span></a></div>
+    </div>
+    <div class="imgbox rv d1" style="aspect-ratio:16/10"><img class="ph" src="https://cdn.stagingctrls.com/images/career/banner-main.jpg" alt="CtrlS team" loading="lazy" onerror="this.classList.add('broken')"></div>
+  </div>
+</section>
+
+<!-- 13 · FINAL CTA -->
+<section id="contact" class="final">
+  <div class="wrap">
+    
+    <h2 class="rv">Scale AI <span class="g">in India.</span></h2>
+    <p class="lead rv">Tell us your workload. We'll show you the hall, the power and the timeline.</p>
+    <div class="ctas rv">
+      <a class="btn" href="/contact-us/" target="_blank" rel="noopener">Talk to an expert <span class="arrow">→</span></a>
+      <a class="btn-o" href="/contact-us/" target="_blank" rel="noopener">Book a site visit</a>
+      <a class="btn-o" href="https://www.ctrls.com/white-papers/" target="_blank" rel="noopener">Explore whitepapers</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><svg class="logo-foot" viewBox="20 22 404 78" role="img" aria-label="CtrlS – Asia's Largest Rated 4 Datacenter"><g>
+    <path fill="#FFFFFF" d="M193.32,74.84c0,3.84,1.92,11.15,14.5,11.15,6.83,0,14.38-1.68,14.38-8.99,0-5.39-5.15-6.83-12.46-8.51l-7.31-1.68c-11.15-2.64-21.93-5.15-21.93-20.26,0-7.67,4.07-21.21,26.49-21.21,21.09,0,26.73,13.78,26.85,22.17h-13.78c-.36-3-1.56-10.31-14.14-10.31-5.39,0-11.99,2.04-11.99,8.27,0,5.39,4.44,6.47,7.31,7.19l16.78,4.07c9.47,2.4,18.1,6.23,18.1,18.58,0,20.73-21.21,22.53-27.21,22.53-25.17,0-29.48-14.5-29.48-23.01h13.9Z"/>
+    <path fill="#52AE32" d="M55.9,37.8c11.99,0,14.14,7.79,15.34,11.87h14.38c-.84-10.19-9.11-24.33-29.72-24.33-17.86,0-31.76,12.23-31.76,36.32s13.18,36.2,31.52,36.2c17.26,0,27.09-10.43,29.96-25.41h-14.38c-1.8,8.39-7.31,12.94-15.34,12.94-12.11,0-17.02-11.15-17.02-23.49,0-19.54,10.19-24.09,17.02-24.09"/>
+  </g>
+  <rect fill="#52AE32" x="157.15" y="27.13" width="13.42" height="68.92"/>
+  <g>
+    <path fill="#52AE32" d="M136.2,53.74h-.24v-8.75h-12.71v51.06h13.3v-26.61c0-5.63,1.92-12.23,12.34-12.23,1.2,0,2.64,0,3.84.24v-13.66c-.84-.12-1.68-.12-2.64-.12-8.15,0-11.15,4.91-13.9,10.07"/>
+    <path fill="#52AE32" d="M110.43,31.09h-13.42v13.9h-6.95v9.59h6.95v30.92c0,6.71,2.04,11.15,13.66,11.15h1.8c2.04,0,4.19-.12,6.35-.24v-10.19c-.96.12-1.92.24-2.88.24-5.39,0-5.51-1.2-5.51-4.2v-27.69h8.39v-9.59h-8.39v-13.9Z"/>
+  </g>
+  <polygon fill="#FFFFFF" points="233.85 27.14 237.05 27.14 237.05 27.74 235.79 27.74 235.79 31.1 235.1 31.1 235.1 27.74 233.85 27.74 233.85 27.14"/>
+  <polygon fill="#FFFFFF" points="237.5 27.14 238.47 27.14 239.56 30.24 239.58 30.24 240.64 27.14 241.6 27.14 241.6 31.1 240.94 31.1 240.94 28.05 240.93 28.05 239.84 31.1 239.27 31.1 238.17 28.05 238.16 28.05 238.16 31.1 237.5 31.1 237.5 27.14"/>
+  <g>
+    <path fill="#FFFFFF" d="M397.84,87.93h1.6v5.68c.01.4.05.75.12,1.06.07.31.2.57.39.77.19.21.46.36.8.47.34.1.79.16,1.35.16.24,0,.47-.01.69-.04.22-.02.45-.05.69-.07v-1.64c-.15.04-.3.06-.45.06-.15,0-.3,0-.45,0-.24,0-.42-.03-.56-.08-.14-.06-.24-.14-.31-.25-.07-.11-.11-.25-.13-.41-.02-.16-.03-.35-.03-.58v-5.14h1.92v-1.58h-1.92v-2.89h-2.12v2.89h-1.6v1.58ZM388.12,95.98h2.12v-5.68c0-.35.06-.68.17-.99s.27-.58.47-.81.44-.41.73-.54c.29-.13.61-.2.97-.2.63,0,1.1.17,1.4.51.3.34.46.89.48,1.65v6.05h2.12v-6.61c0-1.09-.3-1.91-.91-2.46-.61-.55-1.44-.82-2.5-.82-.63,0-1.21.15-1.73.46-.52.3-.94.72-1.27,1.26l-.04-.04v-1.42h-2.01v9.63ZM386.49,91.72c.09-.72.04-1.42-.14-2.1-.18-.68-.47-1.28-.87-1.8s-.9-.94-1.5-1.26c-.6-.32-1.28-.47-2.04-.47s-1.37.14-1.94.41c-.57.27-1.06.64-1.46,1.11-.4.47-.71,1.01-.93,1.62-.22.61-.33,1.26-.33,1.95,0,.75.1,1.43.31,2.05.21.62.51,1.15.91,1.6.4.45.9.8,1.48,1.04.58.25,1.25.37,2.01.37.52,0,1.02-.07,1.5-.21.48-.14.91-.35,1.29-.63.38-.28.71-.62.99-1.03.27-.41.47-.88.58-1.4h-2.01c-.19.53-.47.93-.85,1.2-.38.27-.88.4-1.5.4-.45,0-.83-.08-1.16-.23-.32-.16-.59-.36-.8-.62-.21-.26-.37-.57-.47-.91-.11-.35-.16-.71-.16-1.08h7.08ZM379.42,90.32c.01-.36.08-.7.21-1.01.13-.31.3-.58.52-.81s.48-.41.78-.54c.3-.13.64-.2,1.01-.2s.69.07.98.21c.29.14.54.33.74.56.21.23.37.5.48.81.12.31.19.63.21.97h-4.95ZM376.03,89.57c-.05-.6-.2-1.11-.45-1.55-.25-.44-.57-.79-.96-1.08-.39-.28-.84-.5-1.34-.64-.5-.14-1.03-.22-1.59-.22-.8,0-1.49.13-2.08.4-.59.27-1.08.63-1.48,1.1-.4.47-.7,1.01-.89,1.65-.2.63-.3,1.31-.3,2.03s.1,1.37.31,1.97c.21.61.51,1.13.9,1.57.4.44.88.79,1.46,1.04.58.25,1.24.38,2,.38,1.24,0,2.24-.33,2.99-1,.75-.66,1.23-1.62,1.43-2.88h-2.12c-.1.7-.35,1.24-.75,1.62-.4.38-.92.58-1.54.58-.46,0-.85-.09-1.17-.29-.32-.19-.59-.44-.79-.75-.21-.31-.35-.66-.45-1.06-.09-.4-.14-.79-.14-1.19,0-.73.09-1.33.26-1.78.17-.45.39-.81.65-1.06.26-.25.55-.43.86-.52.31-.09.6-.14.88-.14.6,0,1.09.15,1.48.46.39.31.63.76.72,1.35h2.12ZM362.99,92.74c0,.34-.08.62-.24.85-.16.23-.36.42-.6.57-.24.15-.5.25-.77.32-.27.06-.53.09-.76.09-.19,0-.39-.02-.62-.06-.23-.04-.44-.1-.63-.2-.19-.09-.36-.22-.49-.38-.14-.16-.21-.36-.21-.6,0-.27.05-.51.14-.7.09-.19.22-.35.38-.47.16-.12.35-.21.56-.28.21-.07.43-.12.65-.16.47-.09.94-.15,1.42-.19.47-.04.87-.17,1.19-.38v1.58ZM365.11,88.89c0-.51-.11-.94-.34-1.29-.22-.35-.52-.64-.88-.87s-.78-.38-1.24-.48c-.46-.1-.93-.15-1.4-.15-.54,0-1.06.05-1.57.15-.51.1-.97.27-1.37.52-.4.25-.74.58-1,.99-.26.41-.41.93-.45,1.55h2.12c.05-.52.27-.91.65-1.15.38-.25.88-.37,1.47-.37.21,0,.44.02.67.05.24.03.45.09.64.19.19.09.35.23.48.4.13.17.2.4.2.67,0,.31-.08.54-.23.7-.16.16-.37.27-.63.34-.27.07-.57.13-.92.16-.35.03-.72.08-1.1.16-.45.05-.89.12-1.33.21-.44.09-.84.25-1.19.46-.35.21-.64.5-.86.88s-.33.86-.33,1.45c0,.47.09.88.27,1.24.18.35.42.65.73.88.3.23.66.4,1.05.52.4.12.81.18,1.25.18.57,0,1.16-.09,1.78-.28.62-.19,1.13-.48,1.56-.89.09.43.27.74.56.91.28.17.65.26,1.08.26.09,0,.19,0,.32-.02.12-.01.25-.03.37-.06.12-.03.25-.05.36-.08.12-.03.21-.06.29-.08v-1.47c-.11.03-.21.04-.3.04h-.22c-.2,0-.33-.06-.4-.17s-.1-.3-.1-.56v-4.95ZM349.87,87.93h1.6v5.68c.01.4.05.75.12,1.06.07.31.2.57.39.77.19.21.46.36.8.47.34.1.79.16,1.35.16.24,0,.47-.01.69-.04.22-.02.45-.05.69-.07v-1.64c-.15.04-.3.06-.45.06-.15,0-.3,0-.45,0-.24,0-.42-.03-.56-.08-.14-.06-.24-.14-.31-.25-.07-.11-.11-.25-.13-.41-.02-.16-.03-.35-.03-.58v-5.14h1.92v-1.58h-1.92v-2.89h-2.12v2.89h-1.6v1.58ZM346.43,92.74c0,.34-.08.62-.24.85-.16.23-.36.42-.6.57-.24.15-.5.25-.77.32-.27.06-.53.09-.76.09-.19,0-.39-.02-.63-.06-.23-.04-.44-.1-.63-.2-.19-.09-.36-.22-.49-.38-.14-.16-.2-.36-.2-.6,0-.27.05-.51.14-.7.09-.19.22-.35.38-.47.16-.12.35-.21.56-.28.21-.07.43-.12.65-.16.47-.09.94-.15,1.42-.19.47-.04.87-.17,1.19-.38v1.58ZM348.55,88.89c0-.51-.11-.94-.34-1.29-.22-.35-.52-.64-.88-.87-.37-.22-.78-.38-1.24-.48-.46-.1-.93-.15-1.4-.15-.53,0-1.06.05-1.57.15-.51.1-.97.27-1.37.52-.4.25-.74.58-1,.99-.26.41-.41.93-.45,1.55h2.12c.05-.52.27-.91.65-1.15.38-.25.88-.37,1.47-.37.21,0,.44.02.67.05.24.03.45.09.64.19.19.09.35.23.48.4.13.17.19.4.19.67,0,.31-.08.54-.23.7-.16.16-.37.27-.63.34-.27.07-.57.13-.92.16s-.71.08-1.1.16c-.45.05-.89.12-1.33.21-.44.09-.84.25-1.19.46-.35.21-.64.5-.86.88-.22.37-.33.86-.33,1.45,0,.47.09.88.27,1.24.18.35.42.65.73.88s.66.4,1.05.52c.4.12.81.18,1.25.18.57,0,1.16-.09,1.78-.28.61-.19,1.13-.48,1.55-.89.09.43.27.74.56.91s.65.26,1.08.26c.09,0,.19,0,.32-.02.12-.01.25-.03.37-.06.12-.03.25-.05.36-.08.12-.03.21-.06.29-.08v-1.47c-.11.03-.21.04-.3.04h-.22c-.2,0-.33-.06-.4-.17-.07-.11-.1-.3-.1-.56v-4.95ZM329.66,84.58h2.29c.91,0,1.65.12,2.23.36.58.24,1.03.58,1.36,1.01.33.43.55.93.67,1.51.12.58.18,1.2.18,1.87s-.06,1.29-.18,1.87c-.12.58-.34,1.08-.67,1.51-.33.43-.78.76-1.36,1.01-.58.24-1.32.36-2.23.36h-2.29v-9.5ZM327.33,95.98h5.51c1.02,0,1.9-.17,2.65-.52.75-.35,1.35-.82,1.82-1.42s.82-1.31,1.05-2.11c.23-.81.34-1.67.34-2.59s-.11-1.78-.34-2.59c-.23-.81-.58-1.51-1.05-2.11-.47-.6-1.08-1.08-1.82-1.42-.75-.35-1.63-.52-2.65-.52h-5.51v13.3ZM319.73,91.21h-1.68v-8.27h-2.01l-5.59,7.84v2.11h5.59v3.09h2.01v-3.09h1.68v-1.68ZM316.01,85.48h.04v5.74h-3.95l3.91-5.74ZM295.99,89.99c.09-.42.25-.79.47-1.12.22-.33.5-.6.84-.8.34-.21.76-.31,1.26-.31.82,0,1.47.3,1.95.89.48.6.72,1.43.72,2.5,0,.42-.05.84-.16,1.24-.11.4-.27.77-.48,1.09-.22.32-.5.58-.84.78-.34.2-.75.3-1.22.3s-.86-.09-1.19-.28c-.34-.19-.61-.43-.83-.75-.22-.31-.38-.66-.48-1.06-.11-.4-.16-.8-.16-1.21,0-.44.05-.86.14-1.28M303.26,82.68h-2.12v4.92h-.04c-.16-.26-.36-.49-.61-.68s-.51-.35-.79-.47c-.29-.12-.58-.21-.89-.27-.31-.06-.62-.08-.91-.08-.52,0-1.03.1-1.54.29-.5.19-.95.49-1.34.9-.39.41-.71.93-.94,1.57-.24.63-.35,1.38-.35,2.25,0,.72.09,1.39.28,2.02.19.63.47,1.17.84,1.63.37.46.84.82,1.41,1.09.57.27,1.23.4,1.98.4.61,0,1.19-.12,1.73-.36.55-.24.96-.64,1.25-1.2h.04v1.3h2.01v-13.3ZM292.57,91.72c.09-.72.04-1.42-.14-2.1-.18-.68-.47-1.28-.87-1.8-.4-.52-.9-.94-1.5-1.26-.6-.32-1.28-.47-2.04-.47s-1.37.14-1.94.41c-.57.27-1.06.64-1.46,1.11-.4.47-.72,1.01-.93,1.62-.22.61-.33,1.26-.33,1.95,0,.75.1,1.43.31,2.05.21.62.51,1.15.91,1.6.4.45.9.8,1.48,1.04.58.25,1.26.37,2.01.37.52,0,1.02-.07,1.5-.21.48-.14.91-.35,1.29-.63.38-.28.71-.62.99-1.03.27-.41.47-.88.58-1.4h-2.01c-.19.53-.47.93-.85,1.2-.38.27-.88.4-1.5.4-.45,0-.83-.08-1.16-.23-.32-.16-.59-.36-.8-.62-.21-.26-.37-.57-.47-.91-.11-.35-.16-.71-.16-1.08h7.08ZM285.49,90.32c.01-.36.08-.7.21-1.01.13-.31.3-.58.52-.81s.48-.41.78-.54c.3-.13.64-.2,1.01-.2s.69.07.98.21c.29.14.54.33.75.56.2.23.37.5.48.81.12.31.19.63.22.97h-4.96ZM276.66,87.93h1.6v5.68c.01.4.05.75.12,1.06.07.31.2.57.39.77.19.21.46.36.8.47.34.1.79.16,1.35.16.24,0,.47-.01.69-.04.22-.02.45-.05.69-.07v-1.64c-.15.04-.3.06-.45.06-.15,0-.3,0-.45,0-.24,0-.42-.03-.56-.08-.14-.06-.24-.14-.31-.25-.07-.11-.11-.25-.13-.41-.02-.16-.03-.35-.03-.58v-5.14h1.92v-1.58h-1.92v-2.89h-2.12v2.89h-1.6v1.58ZM273.59,92.74c0,.34-.08.62-.24.85-.16.23-.36.42-.61.57-.24.15-.5.25-.77.32-.27.06-.53.09-.76.09-.19,0-.39-.02-.62-.06-.23-.04-.44-.1-.63-.2-.19-.09-.36-.22-.49-.38-.14-.16-.2-.36-.2-.6,0-.27.05-.51.14-.7.09-.19.22-.35.38-.47.16-.12.35-.21.56-.28.21-.07.43-.12.65-.16.47-.09.94-.15,1.42-.19.47-.04.87-.17,1.19-.38v1.58ZM275.71,88.89c0-.51-.11-.94-.33-1.29-.22-.35-.52-.64-.88-.87-.37-.22-.78-.38-1.24-.48-.46-.1-.92-.15-1.4-.15-.53,0-1.06.05-1.56.15-.51.1-.97.27-1.37.52-.4.25-.74.58-1,.99-.26.41-.41.93-.45,1.55h2.12c.05-.52.27-.91.65-1.15.38-.25.88-.37,1.47-.37.21,0,.43.02.67.05.24.03.45.09.64.19.19.09.35.23.48.4.13.17.2.4.2.67,0,.31-.08.54-.23.7-.16.16-.37.27-.63.34-.27.07-.57.13-.92.16s-.71.08-1.1.16c-.45.05-.89.12-1.33.21-.44.09-.84.25-1.19.46-.35.21-.64.5-.86.88-.22.37-.33.86-.33,1.45,0,.47.09.88.27,1.24.18.35.42.65.73.88.3.23.66.4,1.05.52.4.12.81.18,1.25.18.57,0,1.16-.09,1.78-.28.61-.19,1.13-.48,1.56-.89.09.43.27.74.56.91.29.17.65.26,1.08.26.09,0,.19,0,.32-.02.13-.01.25-.03.37-.06.13-.03.25-.05.36-.08.12-.03.21-.06.29-.08v-1.47c-.11.03-.21.04-.3.04h-.22c-.2,0-.33-.06-.4-.17-.07-.11-.1-.3-.1-.56v-4.95ZM257.16,84.58h3.78c.3,0,.59.03.87.07.28.05.53.15.75.3.22.15.39.36.51.62.12.27.19.61.19,1.03,0,.71-.19,1.24-.58,1.59-.38.35-.95.53-1.7.53h-3.82v-4.15ZM254.83,95.98h2.33v-5.48h3.43c.53,0,.97.07,1.31.2.34.14.61.35.81.64.2.29.34.66.41,1.1.07.44.11.97.11,1.57,0,.32.02.66.05,1.01.03.35.13.66.31.95h2.5c-.25-.27-.43-.73-.55-1.37-.12-.64-.18-1.35-.18-2.13,0-.52-.07-.96-.2-1.3-.13-.35-.3-.63-.49-.85-.2-.22-.41-.38-.64-.47-.23-.1-.44-.16-.64-.19v-.04c.11-.04.29-.11.53-.22.24-.11.49-.29.74-.55.25-.25.47-.59.65-1.01.19-.42.28-.94.28-1.57,0-1.13-.37-2.01-1.1-2.64-.73-.63-1.83-.95-3.3-.95h-6.35v13.3Z"/>
+    <path fill="#FFFFFF" d="M367.46,63.29h1.6v5.68c.01.4.05.75.12,1.06.07.31.2.57.39.77.19.21.46.36.8.47.34.1.79.16,1.35.16.24,0,.47-.01.69-.04.22-.02.45-.05.69-.07v-1.64c-.15.04-.3.06-.45.06-.15,0-.3,0-.45,0-.24,0-.42-.03-.56-.08-.14-.06-.24-.14-.31-.25-.07-.11-.11-.25-.13-.41-.02-.16-.03-.35-.03-.58v-5.14h1.92v-1.58h-1.92v-2.89h-2.12v2.89h-1.6v1.58ZM358.24,68.24c.01.57.13,1.07.34,1.48s.52.76.89,1.04c.38.28.83.49,1.34.62.51.14,1.08.21,1.69.21.5,0,1-.06,1.51-.17.51-.11.97-.29,1.39-.54.42-.25.75-.57,1.02-.97.26-.4.39-.88.39-1.45,0-.47-.09-.87-.27-1.19-.18-.32-.42-.59-.71-.8-.29-.21-.62-.38-1-.5-.37-.13-.75-.23-1.14-.32-.4-.09-.78-.17-1.15-.24s-.71-.16-1-.27c-.29-.11-.53-.24-.71-.4-.18-.16-.27-.37-.27-.63,0-.21.06-.38.19-.51.12-.13.28-.23.46-.3.18-.07.37-.11.58-.14.21-.03.38-.04.53-.04.47,0,.89.09,1.26.26.37.17.6.52.7,1.02h2.22c-.06-.53-.22-.99-.46-1.37-.24-.38-.55-.69-.91-.92-.37-.24-.78-.41-1.23-.51-.45-.11-.93-.16-1.42-.16-.44,0-.89.04-1.37.13-.48.09-.91.24-1.3.46-.39.22-.71.5-.97.86-.25.35-.38.79-.38,1.31,0,.48.09.89.26,1.22.17.33.41.6.7.81.29.21.62.38.99.5.37.12.75.23,1.15.32.38.09.76.17,1.14.24s.7.16,1,.27c.29.11.53.25.72.42.19.17.28.4.3.67.01.27-.05.49-.2.66-.14.17-.33.29-.55.38-.22.09-.46.15-.72.18-.25.03-.48.05-.68.05-.57,0-1.06-.12-1.47-.37-.41-.25-.65-.68-.71-1.3h-2.12ZM357.14,67.07c.09-.72.04-1.42-.14-2.1s-.47-1.28-.87-1.8c-.4-.52-.9-.94-1.5-1.26-.6-.32-1.28-.47-2.04-.47s-1.37.14-1.94.41c-.57.27-1.06.64-1.46,1.11-.4.47-.71,1.01-.93,1.62-.22.62-.33,1.26-.33,1.95,0,.75.1,1.43.31,2.05.2.62.51,1.15.91,1.6.4.45.9.8,1.48,1.04.58.25,1.25.37,2.01.37.52,0,1.02-.07,1.5-.21.48-.14.91-.35,1.29-.63.38-.28.71-.62.99-1.03.27-.41.47-.88.58-1.4h-2.01c-.19.53-.47.93-.85,1.2-.38.27-.88.4-1.5.4-.45,0-.83-.08-1.16-.23-.32-.16-.59-.36-.8-.62-.21-.26-.37-.57-.47-.91-.11-.35-.16-.71-.16-1.08h7.08ZM350.06,65.67c.01-.36.08-.7.22-1.01.13-.31.3-.58.52-.81.22-.23.48-.41.78-.54.3-.13.64-.2,1.02-.2s.69.07.98.21c.29.14.54.33.75.56.2.23.37.5.48.81.12.31.19.63.21.97h-4.96ZM340.4,69.38c-.32-.19-.58-.43-.78-.73-.21-.3-.36-.64-.46-1.02-.1-.38-.15-.77-.15-1.16s.04-.8.13-1.2c.09-.4.23-.76.43-1.08.2-.32.46-.57.78-.77.32-.2.72-.3,1.19-.3s.85.09,1.18.26c.33.17.6.41.8.71.2.3.36.64.46,1.02.1.38.15.78.15,1.19s-.05.82-.14,1.22c-.09.4-.24.76-.45,1.08-.2.32-.47.57-.8.76-.33.19-.73.29-1.2.29-.45,0-.83-.09-1.14-.28M346.26,61.7h-2.12v1.32h-.04c-.27-.55-.66-.95-1.17-1.2-.51-.25-1.07-.38-1.68-.38-.68,0-1.29.13-1.84.39-.54.26-1,.61-1.37,1.05-.37.44-.66.95-.86,1.54-.2.58-.3,1.2-.3,1.84,0,.7.08,1.35.24,1.96.16.61.42,1.15.77,1.61.35.47.8.83,1.34,1.1.54.27,1.2.4,1.97.4.6,0,1.15-.15,1.67-.45.52-.3.92-.71,1.22-1.25h.04v1.47c0,.79-.2,1.4-.6,1.83-.4.42-1.02.63-1.88.63-.27,0-.53-.02-.78-.05-.25-.03-.47-.1-.68-.21-.2-.11-.38-.25-.53-.44-.15-.19-.25-.43-.32-.73h-2.12c.05.56.21,1.03.48,1.42.27.38.61.7,1.01.93.4.24.85.4,1.34.5.49.1.98.15,1.46.15,1.53,0,2.7-.36,3.51-1.07.81-.71,1.22-1.8,1.22-3.25v-9.13ZM330.8,71.34h2.12v-4.58c0-.53.07-1.01.2-1.42.14-.41.32-.76.56-1.03.24-.28.51-.49.83-.63.32-.14.66-.21,1.02-.21.15,0,.3,0,.46.03.16.02.31.04.46.06v-2.05c-.1-.01-.2-.03-.29-.04-.09-.01-.26-.02-.51-.02-.32,0-.64.06-.95.19-.31.13-.59.29-.85.49-.25.2-.47.43-.65.68-.18.25-.3.5-.36.76h-.04v-1.86h-1.99v9.63ZM326.38,68.09c0,.34-.08.62-.24.85-.16.23-.36.42-.61.57-.24.15-.5.25-.77.32s-.53.09-.76.09c-.19,0-.39-.02-.62-.06-.23-.04-.44-.1-.63-.2-.19-.09-.36-.22-.49-.38-.14-.16-.2-.36-.2-.6,0-.27.05-.51.14-.7.09-.19.22-.35.38-.47.16-.12.35-.21.56-.28.21-.07.43-.12.65-.16.47-.09.94-.15,1.42-.19.47-.04.87-.17,1.19-.38v1.58ZM328.51,64.24c0-.51-.11-.94-.34-1.29-.22-.35-.52-.64-.88-.87-.37-.22-.78-.38-1.24-.48-.46-.1-.93-.15-1.4-.15-.53,0-1.06.05-1.57.15-.51.1-.97.27-1.37.52-.4.25-.74.58-1,.99-.26.41-.41.93-.45,1.55h2.12c.05-.52.27-.91.65-1.15.38-.25.88-.37,1.47-.37.21,0,.44.02.67.05.24.03.45.09.64.19.19.09.35.23.48.4.13.17.19.4.19.67,0,.31-.08.54-.23.7-.16.16-.37.27-.63.34s-.57.13-.92.16c-.35.03-.71.08-1.1.16-.45.05-.89.12-1.33.21-.44.09-.84.25-1.19.46-.35.21-.64.5-.86.88-.22.37-.33.86-.33,1.45,0,.47.09.88.27,1.24.18.35.42.65.73.88.3.23.66.4,1.05.52.4.12.81.18,1.25.18.57,0,1.16-.09,1.78-.28.61-.19,1.13-.48,1.55-.89.09.43.27.74.56.91.29.17.65.26,1.08.26.09,0,.19,0,.32-.02.12-.01.25-.03.37-.06s.25-.05.36-.08c.12-.03.22-.06.29-.08v-1.47c-.11.03-.21.04-.3.04h-.22c-.2,0-.33-.06-.4-.17-.07-.11-.1-.3-.1-.56v-4.95ZM310.04,71.34h9.09v-2.01h-6.76v-11.29h-2.33v13.3ZM294.38,68.24c.01.57.13,1.07.35,1.48s.51.76.89,1.04c.38.28.82.49,1.34.62.52.14,1.08.21,1.69.21.5,0,1-.06,1.51-.17.51-.11.97-.29,1.39-.54.42-.25.75-.57,1.01-.97.26-.4.39-.88.39-1.45,0-.47-.09-.87-.27-1.19-.18-.32-.42-.59-.71-.8-.29-.21-.62-.38-1-.5-.37-.13-.75-.23-1.14-.32-.4-.09-.78-.17-1.15-.24-.37-.07-.71-.16-1-.27-.29-.11-.53-.24-.71-.4-.18-.16-.27-.37-.27-.63,0-.21.06-.38.19-.51.12-.13.28-.23.46-.3.18-.07.37-.11.58-.14s.38-.04.53-.04c.47,0,.89.09,1.26.26.37.17.6.52.7,1.02h2.22c-.06-.53-.21-.99-.46-1.37-.24-.38-.55-.69-.91-.92-.37-.24-.78-.41-1.23-.51-.45-.11-.93-.16-1.42-.16-.44,0-.89.04-1.37.13-.48.09-.91.24-1.3.46-.39.22-.71.5-.97.86-.25.35-.38.79-.38,1.31,0,.48.09.89.26,1.22.17.33.41.6.7.81.29.21.62.38.99.5.37.12.75.23,1.15.32.38.09.76.17,1.14.24s.7.16,1,.27c.29.11.53.25.72.42.19.17.29.4.3.67.01.27-.05.49-.19.66-.14.17-.33.29-.55.38-.22.09-.46.15-.72.18-.25.03-.48.05-.68.05-.57,0-1.06-.12-1.47-.37-.41-.25-.65-.68-.71-1.3h-2.12ZM291.42,63.29c.72-.1,1.29-.4,1.7-.9.42-.5.62-1.11.62-1.83v-2.52h-2.33v2.52h1.14c0,.41-.08.77-.23,1.09-.16.32-.46.51-.9.57v1.08ZM287.06,68.09c0,.34-.08.62-.24.85s-.36.42-.6.57c-.24.15-.5.25-.77.32-.27.06-.53.09-.76.09-.19,0-.39-.02-.62-.06-.23-.04-.44-.1-.63-.2-.19-.09-.36-.22-.49-.38-.14-.16-.21-.36-.21-.6,0-.27.05-.51.14-.7.09-.19.22-.35.38-.47.16-.12.35-.21.56-.28.21-.07.43-.12.65-.16.47-.09.94-.15,1.42-.19.47-.04.87-.17,1.19-.38v1.58ZM289.18,64.24c0-.51-.11-.94-.34-1.29-.22-.35-.52-.64-.88-.87-.37-.22-.78-.38-1.24-.48-.46-.1-.93-.15-1.4-.15-.54,0-1.06.05-1.57.15-.51.1-.97.27-1.37.52-.4.25-.74.58-1,.99-.26.41-.41.93-.45,1.55h2.12c.05-.52.27-.91.65-1.15.38-.25.88-.37,1.47-.37.21,0,.44.02.67.05.24.03.45.09.64.19.19.09.35.23.48.4.13.17.2.4.2.67,0,.31-.08.54-.23.7-.16.16-.37.27-.63.34-.27.07-.57.13-.92.16-.35.03-.71.08-1.1.16-.45.05-.89.12-1.33.21-.44.09-.84.25-1.19.46-.35.21-.64.5-.86.88-.22.37-.33.86-.33,1.45,0,.47.09.88.27,1.24.18.35.42.65.73.88.3.23.66.4,1.05.52.4.12.81.18,1.25.18.57,0,1.16-.09,1.78-.28.62-.19,1.13-.48,1.56-.89.09.43.27.74.56.91.28.17.65.26,1.08.26.09,0,.19,0,.32-.02.12-.01.25-.03.37-.06s.25-.05.36-.08c.12-.03.21-.06.29-.08v-1.47c-.11.03-.21.04-.3.04h-.22c-.2,0-.33-.06-.4-.17-.07-.11-.1-.3-.1-.56v-4.95ZM276.68,71.34h2.12v-9.63h-2.12v9.63ZM276.68,60.05h2.12v-2.01h-2.12v2.01ZM266.44,68.24c.01.57.13,1.07.35,1.48.22.42.51.76.89,1.04.38.28.82.49,1.34.62.52.14,1.08.21,1.69.21.5,0,1-.06,1.51-.17.51-.11.97-.29,1.39-.54.42-.25.75-.57,1.01-.97.26-.4.39-.88.39-1.45,0-.47-.09-.87-.27-1.19-.18-.32-.42-.59-.71-.8-.29-.21-.62-.38-1-.5-.37-.13-.75-.23-1.14-.32-.4-.09-.78-.17-1.16-.24-.37-.07-.7-.16-1-.27-.29-.11-.53-.24-.71-.4-.18-.16-.27-.37-.27-.63,0-.21.06-.38.19-.51.12-.13.28-.23.46-.3.18-.07.37-.11.58-.14.2-.03.38-.04.53-.04.47,0,.89.09,1.26.26.37.17.6.52.7,1.02h2.22c-.06-.53-.21-.99-.46-1.37-.24-.38-.55-.69-.91-.92-.37-.24-.78-.41-1.23-.51-.45-.11-.93-.16-1.43-.16-.43,0-.89.04-1.37.13-.48.09-.91.24-1.3.46-.39.22-.71.5-.97.86-.25.35-.38.79-.38,1.31,0,.48.09.89.26,1.22.17.33.41.6.7.81.29.21.62.38.99.5.37.12.75.23,1.15.32.38.09.76.17,1.14.24s.7.16,1,.27c.29.11.53.25.72.42.19.17.29.4.3.67.01.27-.05.49-.19.66-.14.17-.33.29-.55.38-.22.09-.46.15-.72.18-.25.03-.48.05-.68.05-.57,0-1.06-.12-1.47-.37-.41-.25-.65-.68-.71-1.3h-2.12ZM259.58,60.33h.06l1.99,5.72h-4.06l2.01-5.72ZM253.29,71.34h2.4l1.25-3.52h5.31l1.25,3.52h2.5l-5.12-13.3h-2.48l-5.1,13.3Z"/>
+    <path fill="#FFFFFF" d="M415.3,95.98h2.12v-4.58c0-.53.07-1.01.21-1.42.14-.41.32-.76.56-1.03.24-.28.51-.49.83-.63.32-.14.66-.21,1.02-.21.15,0,.3,0,.46.03.16.02.31.04.46.06v-2.05c-.1-.01-.2-.03-.29-.04-.09-.01-.26-.02-.51-.02-.32,0-.64.06-.95.19-.31.13-.59.29-.85.49-.25.2-.47.43-.65.68-.18.25-.3.5-.36.76h-.04v-1.86h-1.99v9.63Z"/>
+    <path fill="#FFFFFF" d="M413.7,91.72c.09-.72.04-1.42-.14-2.1-.18-.68-.47-1.28-.87-1.8-.4-.52-.9-.94-1.5-1.26-.6-.32-1.28-.47-2.04-.47s-1.37.14-1.94.41c-.57.27-1.06.64-1.46,1.11-.4.47-.72,1.01-.93,1.62-.22.61-.33,1.26-.33,1.95,0,.75.1,1.43.31,2.05.21.62.51,1.16.91,1.6.4.45.9.79,1.48,1.04.58.25,1.26.37,2.01.37.52,0,1.02-.07,1.5-.21s.91-.35,1.29-.63c.38-.28.71-.62.99-1.03.27-.41.47-.88.58-1.4h-2.01c-.19.53-.47.94-.85,1.2-.38.27-.88.4-1.5.4-.45,0-.83-.08-1.16-.23-.32-.16-.59-.36-.8-.62-.21-.26-.37-.57-.47-.91-.11-.35-.16-.71-.16-1.08h7.08ZM406.62,90.32c.01-.36.08-.69.21-1.01.13-.31.3-.58.52-.81.22-.23.48-.41.78-.54.3-.13.64-.2,1.01-.2s.69.07.98.21c.29.14.54.33.75.56.2.23.37.5.48.81.12.31.19.63.22.97h-4.96Z"/>
+  </g>
+</svg><p style="margin-top:22px">marketing@ctrls.in</p></div>
+      <div><h4>Datacenters</h4><ul><li><a href="/data-centers-in-india/mumbai/" target="_blank" rel="noopener">Mumbai</a></li><li><a href="/data-centers-in-india/hyderabad/" target="_blank" rel="noopener">Hyderabad</a></li><li><a href="/data-centers-in-india/chennai/" target="_blank" rel="noopener">Chennai</a></li><li><a href="/data-centers-in-india/noida/" target="_blank" rel="noopener">Noida</a></li><li><a href="/data-centers-in-india/bangalore/" target="_blank" rel="noopener">Bengaluru</a></li><li><a href="/data-centers-in-india/kolkata/" target="_blank" rel="noopener">Kolkata</a></li><li><a href="/edge-data-centers-india/" target="_blank" rel="noopener">Edge DC</a></li></ul></div>
+      <div><h4>Solutions</h4><ul><li><a href="/data-centers-in-india/colocation-services/" target="_blank" rel="noopener">Colocation</a></li><li><a href="/data-centers-in-india/hyperscale/" target="_blank" rel="noopener">Hyperscale</a></li><li><a href="/edge-data-centers-india/" target="_blank" rel="noopener">Edge</a></li><li><a href="/ai-cloud/" target="_blank" rel="noopener">AI Cloud</a></li><li><a href="/managed-services/" target="_blank" rel="noopener">Managed services</a></li><li><a href="/network-connectivity-services/" target="_blank" rel="noopener">Connectivity</a></li></ul></div>
+      <div><h4>Insights</h4><ul><li><a href="/resources/" target="_blank" rel="noopener">Blogs</a></li><li><a href="/resources/" target="_blank" rel="noopener">Whitepapers</a></li><li><a href="/resources/" target="_blank" rel="noopener">Case studies</a></li><li><a href="/resources/" target="_blank" rel="noopener">Videos</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="/about/" target="_blank" rel="noopener">About CtrlS</a></li><li><a href="/about/leadership-team/" target="_blank" rel="noopener">Leadership</a></li><li><a href="/newsroom/" target="_blank" rel="noopener">Press releases</a></li><li><a href="/about/esg-sustaiblity-initiatives/" target="_blank" rel="noopener">ESG &amp; EHS</a></li><li><a href="/about/careers/" target="_blank" rel="noopener">Life @ CtrlS</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 CtrlS Datacenters Ltd. All rights reserved.</span><span>Prototype for internal review · figures as of <span data-c="asOf"></span></span></div>
+  </div>
+</footer>
+
+
+<script>
+/* ============================================================
+   CONFIG – every figure on the page lives here (single source).
+   Update a value once; it changes everywhere it appears.
+   ============================================================ */
+const CFG = {
+  asOf: "19 Nov 2026",
+  ticker: [
+    "CPP Investments commits ₹7,000 crore to CtrlS",
+    "₹5,500 crore financing for the Hyderabad campus",
+    "Kolkata DC1: East India's first Rated-4 datacenter",
+    "Mumbai Datacenter Campus: Ready for AI"
+  ],
+  hero: [
+    {v:370, unit:"MW", l:"live capacity"},
+    {v:4, unit:"GW+", l:"planned capacity"},
+    {v:19, unit:"", l:"datacenters across 9 markets"},
+    {v:250, unit:"kW", pre:"Up to", l:"per server rack, built for AI", hint:"The power and cooling available to a single server rack. AI runs on dense GPU servers that need far more power per rack than standard IT. CtrlS AI halls support up to 250 kW per rack with liquid and immersion cooling.", go:"Cooling"}
+  ],
+  trust: [
+    {n:"5/7", l:"hyperscalers"}, {n:"1/3", l:"top banks"}, {n:"6/10", l:"top financial services"},
+    {n:"4/5", l:"top telecos"}, {n:"60", l:"of the Fortune 500"}
+  ],
+  logos: ["Google Cloud","AWS","Reliance Power","Trigyn","Tanla","AllcargoGati","IndiaFirst Life","GIC of India","Deccan Chronicle","JK Tyre","Intel"],
+  solutions: [
+    {id:"colo", name:"Colocation", h:"Enterprise-grade colocation for always-on performance.", items:["<b>Rack space</b> in Rated-4 halls","<b>Caged racks</b> for controlled access","<b>Dedicated hall or floor</b> as you grow"], cta:"Explore colocation", u:"/data-centers-in-india/colocation-services"},
+    {id:"hyper", name:"Hyperscale", h:"Hyperscale campuses built for the AI era.", items:["<b>Build-to-suit</b> campuses","<b>Powered shells</b> ready for fit-out","<b>Dedicated buildings</b> to your spec"], cta:"Explore hyperscale", u:"/data-centers-in-india/hyperscale"},
+    {id:"edge", name:"Edge", h:"Intelligence closer to where it's needed.", items:["<b>Live:</b> Lucknow, Patna, Ahmedabad","<b>Upcoming:</b> Bhubaneswar, Bhopal, Kochi","Low-latency capacity for Tier-2 India"], cta:"Explore edge datacenters", u:"/edge-data-centers-india"},
+    {id:"ai", name:"AI Cloud", h:"Build your AI future with CtrlS AI Cloud.", items:["<b>Accelerated Cloud Platform (ACP)</b>: provision, govern and optimize GPU, cloud and AI infrastructure from one platform","<b>GPU as a Service</b>: elastic GPU power, zero CapEx","<b>AI as a Service</b>: fully managed, from data to decisions"], cta:"Explore AI Cloud", u:"/ai-cloud"},
+    {id:"ms", name:"Managed services", h:"Operate smarter with AI-ready managed services.", items:["<b>Infrastructure as a Service</b>","<b>Cloud Services</b> and <b>Cloud Optimize</b>","<b>Security Operations Center (SOC)</b>"], cta:"Explore managed services", u:"/managed-services/"},
+    {id:"conn", name:"Connectivity", h:"Connect everything. Control everything.", items:["<b>Cloud, Metro, Campus and IX Connect</b>","<b>Oracle Cloud and Google Cloud Interconnect</b>","<b>Internet bandwidth</b> and Google VPP"], cta:"Explore connectivity", u:"/network-connectivity-services/"}
+  ],
+  seven: [
+    {k:"Power", h:"Fault-tolerant power that never depends on a single path.", pts:["Rated-4 fault-tolerant design","Active N+N redundancy","Dual 220 kV GIS substations (Mumbai campus)"]},
+    {k:"Cooling", h:"Cooling engineered for AI density.", pts:["Up to 250 kW per rack","Liquid and immersion cooling","Halls designed for high-density AI racks"]},
+    {k:"Building", h:"The structure is the first layer of uptime.", pts:["Purpose-built Rated-4 buildings","India's first datacenter with a solar façade","LEED Platinum-certified campuses"]},
+    {k:"Location", h:"Where you build decides latency, risk and power.", pts:["Metro campuses in Mumbai, Hyderabad, Chennai, Noida, Bengaluru and Kolkata","Mumbai campus with access to 9 cable landing stations","Edge sites in Lucknow, Patna and Ahmedabad"]},
+    {k:"Connectivity", h:"Carrier-neutral and cloud-adjacent.", pts:["Carrier-neutral campuses","Cloud, Metro, Campus and IX Connect","Oracle Cloud and Google Cloud Interconnect"]},
+    {k:"Security", h:"Physical and operational security, audited.", pts:["9-zone physical security (Mumbai campus)","24×7 NOC and SOC monitoring","99.995% uptime architecture"]},
+    {k:"Sustainability", h:"Growth that keeps the carbon bill in check.", pts:["Captive renewable power, efficient cooling and zero-waste practices","<a class=\"link\" href=\"#sustainability\">See PUE, renewables and impact numbers below <span class=\"arrow\">↓</span></a>"]}
+  ],
+  markets: [
+    {c:"Mumbai", x:105, y:330, t:"dc", rows:[["DC1 & DC2","40 MW"],["DC3","10 MW"],["DC4","36.8 MW"],["DC5","32 MW"],["DC6 & DC7 (upcoming)","95 MW"]]},
+    {c:"Hyderabad", x:255, y:380, t:"dc", rows:[["DC1","6 MW"],["DC2","7.4 MW"],["DC3","13 MW"],["Chandan Valley (upcoming)","612 MW"]]},
+    {c:"Chennai", x:315, y:470, t:"dc", rows:[["Datacenter Park","72 MW IT load"]]},
+    {c:"Bengaluru", x:245, y:475, t:"dc", rows:[["Bangalore DC1","13 MW"]]},
+    {c:"Noida", x:245, y:120, t:"dc", rows:[["Noida DC1","8 MW"]]},
+    {c:"Kolkata", x:470, y:255, t:"dc", rows:[["Kolkata DC1","16 MW"]]},
+    {c:"Lucknow", x:320, y:160, t:"edge", rows:[["Lucknow Edge DC","0.2 MW IT"]]},
+    {c:"Patna", x:415, y:195, t:"edge", rows:[["Patna Edge DC1","0.5 MW IT"],["Patna Edge DC2","11.6 MW IT"]]},
+    {c:"Ahmedabad", x:95, y:245, t:"edge", rows:[["Ahmedabad Edge DC","9.2 MW IT"]]},
+    {c:"Bhubaneswar", x:420, y:300, t:"up", rows:[["Edge DC","Upcoming"]]},
+    {c:"Bhopal", x:225, y:250, t:"up", rows:[["Edge DC","Upcoming"]]},
+    {c:"Kochi", x:205, y:540, t:"up", rows:[["Edge DC","Upcoming"]]}
+  ],
+  cases: [
+    {who:"KFintech", h:"High-volume financial operations", n:"2 Rated-4 DCs", p:"A dual-datacenter strategy across Hyderabad and Mumbai, on a 99.995% uptime architecture."},
+    {who:"Trigyn", h:"Global operations from Hyderabad DC1", n:"2N+1", p:"Power redundancy with zero single points of failure, for operations across 27 countries."},
+    {who:"Public sector bank", h:"Disaster recovery at national scale", n:"500 racks", p:"A dedicated DR environment for a bank serving over 500 million customers."}
+  ],
+  sus: {greenvolt:"100 MW", pue:"1.2", liveRenewable:"135 MW"},
+  impact: [
+    {n:"19,000+", l:"single-use plastic bottles eliminated a month"},
+    {n:"18,000+ kg", l:"plastic recycled a month"},
+    {n:"6,580+", l:"tree saplings planted"},
+    {n:"50M+", l:"safe man-hours across facilities"}
+  ],
+  badges: ["Sword of Honour, British Safety Council (2025)","Two-time RoSPA Award","Golden Peacock Award, OH&S","Two-time CII EHS Excellence Silver","Two-time World Safety Organisation Award","ISO 45001:2018","Eight-time Great Place to Work®","Rated-4 datacenter network","International Safety Award"],
+  resources: {
+    "Blogs":[{k:"Discover",h:"One GPU Pod, Many Markets: Can Neoclouds Standardise AI Infrastructure Globally?"},{k:"Evaluate",h:"Training Here, Inference There: Building a Location Strategy Around AI Workloads"}],
+    "Whitepapers":[{k:"Decide",h:"AI-Ready Datacenter Playbook",u:"https://www.ctrls.com/white-papers/ai-ready-data-center-playbook/",d:"Scale infrastructure for 100kW+ racks, liquid cooling and sustainable AI workloads for the next decade."},{k:"Plan",h:"30–100 kW Rack Planning for AI Workloads",u:"https://www.ctrls.com/white-papers/ai-rack-planning-high-density/",d:"Learn to architect 30–100kW racks with advanced cooling and power resilience for GPU-dense workloads."},{k:"Scale",h:"A Hyperscaler's Guide to Scaling in India",u:"https://www.ctrls.com/white-papers/india-hyperscale-data-center-growth/",d:"AI-driven infrastructure demand, power strategy, deployment risks and hyperscale execution insights."},{k:"Comply",h:"DPDP 2025: From Regulation to Infrastructure Execution",u:"https://www.ctrls.com/white-papers/dpdp-2025-rules-india-cxo-playbook/",d:"Move from abstract privacy principles to measurable, infrastructure-level compliance and execution."},{k:"Compare",h:"Colocation vs Hyperscaler",u:"https://www.ctrls.com/white-papers/colocation-vs-hyperscaler/",d:"Compare cost, control and scale to build the ideal hybrid cloud strategy for your enterprise in the AI era."},{k:"Optimize",h:"Cloud Optimization in the AI Era",u:"https://www.ctrls.com/white-papers/cloud-optimization-ai-era/",d:"Insights into building a high-performance, cost-effective cloud strategy fit for the AI era."}],
+    "Case studies":[{k:"BFSI",h:"KFintech powers high-volume financial operations with CtrlS",u:"/case-studies/kfintech-powers-high-volume-financial-operations-with-ctrls-2/"},{k:"Technology",h:"Trigyn strengthens global operations with CtrlS high-resilience infrastructure",u:"/case-studies/trigyn-strengthens-global-operations-with-ctrls-high-resilience-infrastructure/"},{k:"Banking",h:"Public sector bank strengthens disaster recovery with CtrlS",u:"/case-studies/public-sector-bank-strengthens-disaster-recovery-with-ctrls-2/"}]
+  }
+};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const get = p => p.split('.').reduce((o,k)=>o&&o[k], CFG);
+document.querySelectorAll('[data-c]').forEach(el => el.textContent = get(el.dataset.c));
+$('#asof').textContent = 'Figures as stated by CtrlS, ' + CFG.asOf + '.';
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ticker (duplicated for seamless loop) */
+$('#tickerTrack').innerHTML = [...CFG.ticker, ...CFG.ticker].map(t=>`<span>${t}</span>`).join('');
+
+/* hero headline: word-by-word rise */
+(() => { const h=$('#heroH1'); let i=0;
+  h.querySelectorAll('*').forEach(n=>n.dataset.keep=1);
+  const wrap = (node, parent) => node.textContent.split(/(\s+)/).map(w => /\s+/.test(w)||!w ? w : `<span class="w" style="animation-delay:${(i++)*0.08}s">${w}</span>`).join('');
+  const g = h.querySelector('.g'); const gTxt = g.textContent;
+  h.innerHTML = wrap({textContent:h.childNodes[0].textContent}) + `<span class="g">${wrap({textContent:gTxt})}</span>`;
+})();
+
+/* hero stats with count-up */
+$('#heroStats').innerHTML = CFG.hero.map((s,i)=>`<div class="stat ${s.go?'clk':''}" ${s.go?`role="link" tabindex="0" data-go="${s.go}" aria-label="${s.pre||''} ${s.v} ${s.unit} ${s.l}. See cooling details"`:''}><div class="n">${s.pre?`<em class="pre">${s.pre}</em>`:''}<span class="cnt" data-v="${s.v}">${s.v}</span><small>${s.unit}</small></div><div class="l">${s.l}${s.hint?` <span class="hint" tabindex="0" aria-label="What does this mean?">i<span class="tip" role="tooltip">${s.hint}</span></span>`:''}</div></div>`).join('');
+function countUp(el){ const v=+el.dataset.v; if(reduce){el.textContent=v;return;} const t0=performance.now(), d=1600;
+  const step=t=>{const p=Math.min(1,(t-t0)/d), e=1-Math.pow(1-p,3); el.textContent=Math.round(v*e); if(p<1) requestAnimationFrame(step)}; requestAnimationFrame(step); }
+
+/* trust */
+$('#trustGrid').innerHTML = CFG.trust.map(t=>`<div class="tcell"><div class="n">${t.n}</div><div class="l">${t.l}</div></div>`).join('');
+$('#logoTrack').innerHTML = [...CFG.logos,...CFG.logos].map(l=>`<span class="lg">${l}</span>`).join('');
+
+/* solutions tabs */
+$('#solTabs').innerHTML = CFG.solutions.map((s,i)=>`<button class="tab" role="tab" id="t-${s.id}" aria-controls="p-${s.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${s.name}<span aria-hidden="true">→</span></button>`).join('');
+const SICON={"colo": "<rect x=\"16\" y=\"8\" width=\"32\" height=\"48\"/><path d=\"M16 20h32M16 32h32M16 44h32\"/><circle cx=\"22\" cy=\"14\" r=\"1.5\"/><circle cx=\"22\" cy=\"26\" r=\"1.5\"/><circle cx=\"22\" cy=\"38\" r=\"1.5\"/><circle cx=\"22\" cy=\"50\" r=\"1.5\"/>", "hyper": "<rect x=\"6\" y=\"26\" width=\"16\" height=\"30\"/><rect x=\"24\" y=\"12\" width=\"16\" height=\"44\"/><rect x=\"42\" y=\"20\" width=\"16\" height=\"36\"/><path d=\"M4 56h56M10 32h8M10 40h8M28 18h8M28 26h8M28 34h8M46 26h8M46 34h8\"/>", "edge": "<path d=\"M32 60S12 38 12 24a20 20 0 0140 0c0 14-20 36-20 36z\"/><rect x=\"24\" y=\"14\" width=\"16\" height=\"20\"/><path d=\"M24 21h16M24 28h16\"/>", "ai": "<rect x=\"16\" y=\"16\" width=\"32\" height=\"32\"/><rect x=\"24\" y=\"24\" width=\"16\" height=\"16\"/><path d=\"M22 6v10M32 6v10M42 6v10M22 48v10M32 48v10M42 48v10M6 22h10M6 32h10M6 42h10M48 22h10M48 32h10M48 42h10\"/>", "ms": "<rect x=\"6\" y=\"10\" width=\"52\" height=\"34\"/><path d=\"M24 54h16M32 44v10M20 28l8 8 16-16\"/>", "conn": "<circle cx=\"12\" cy=\"32\" r=\"6\"/><circle cx=\"52\" cy=\"14\" r=\"6\"/><circle cx=\"52\" cy=\"50\" r=\"6\"/><circle cx=\"32\" cy=\"32\" r=\"4\"/><path d=\"M18 32h10M36 30l11-12M36 34l11 12\"/>"};
+const SIMG={colo:'colocation-menu.jpg',hyper:'hyperscale-menu.jpg',edge:'edge-dc-menu.jpg',ai:'ai-cloud-menu.jpg',ms:'managed-services-menu.jpg',conn:'network-services-menu.jpg'};
+$('#solPanels').innerHTML = CFG.solutions.map((s,i)=>`<div class="panel ${i===0?'on':''}" role="tabpanel" id="p-${s.id}" aria-labelledby="t-${s.id}">
+  <div><h3>${s.h}</h3><ul>${s.items.map(x=>`<li><span>${x}</span></li>`).join('')}</ul><a class="btn" style="margin-top:28px" href="${s.u}" target="_blank" rel="noopener">${s.cta} <span class="arrow">→</span></a></div>
+  <div class="picon pimg"><svg viewBox="0 0 64 64" aria-hidden="true">${SICON[s.id]}</svg><img src="https://cdn.stagingctrls.com/files/${SIMG[s.id]}" alt="${s.name}" loading="lazy" onerror="this.classList.add('broken')"><span class="cap">${s.name}</span></div></div>`).join('');
+function tabs(listSel, onSel){ const tabsEls=[...document.querySelectorAll(listSel+' [role=tab]')];
+  tabsEls.forEach((t,i)=>{ t.addEventListener('click',()=>sel(i)); t.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();sel((i+1)%tabsEls.length,true)} if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();sel((i-1+tabsEls.length)%tabsEls.length,true)} }); });
+  function sel(i,focus){ tabsEls.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1}); if(focus) tabsEls[i].focus(); onSel(i); }
+  return sel; }
+tabs('#solTabs', i => document.querySelectorAll('.panel').forEach((p,j)=>{ p.classList.toggle('on', j===i); }));
+
+/* seven things */
+$('#sevTabs').innerHTML = CFG.seven.map((s,i)=>`<button class="chip" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${s.k}</button>`).join('');
+const sevRender = i => { const s=CFG.seven[i]; $('#sevCopy').innerHTML = `<p class="eyebrow" style="margin-bottom:12px">${String(i+1).padStart(2,'0')} · ${s.k}</p><h3>${s.h}</h3><ul>${s.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`; };
+sevRender(0); tabs('#sevTabs', sevRender);
+
+/* power failure simulator (plain-language engineering lab) */
+const LI={
+ city:'<path d="M32 4L18 60M32 4l14 56M21 46h22M24 32h16M27 20h10M10 16h44"/>',
+ gen:'<rect x="8" y="18" width="48" height="30"/><circle cx="24" cy="33" r="8"/><path d="M40 27h10M40 33h10M40 39h10M14 48v6M50 48v6"/>',
+ bat:'<rect x="8" y="20" width="42" height="26"/><path d="M50 27h6v12h-6M18 33h8M22 29v8M34 33h8"/>',
+ pdu:'<rect x="6" y="22" width="52" height="18"/><circle cx="18" cy="31" r="3"/><circle cx="32" cy="31" r="3"/><circle cx="46" cy="31" r="3"/><path d="M32 40v16"/>',
+ srv:'<rect x="16" y="6" width="32" height="52"/><path d="M16 19h32M16 32h32M16 45h32"/><circle cx="22" cy="12" r="1.5"/><circle cx="22" cy="25" r="1.5"/><circle cx="22" cy="38" r="1.5"/><circle cx="22" cy="51" r="1.5"/>'};
+const LBL={city:'City power',gen:'Backup generator',bat:'Battery backup',spare:'Spare battery',pdu:'Power distribution'};
+const TIP={bat:'Also called a UPS. Keeps servers running in the seconds before generators start.',pdu:'Also called a PDU. Splits power out to each server rack.'};
+const hint=t=>` <span class="hint" tabindex="0" aria-label="What does this mean?">i<span class="tip" role="tooltip">${t}</span></span>`;
+const SIDES={
+ A:{t:'CtrlS Rated-4 datacenter',h:'Two independent power paths',ht:'Called 2N: the whole power system is duplicated, so either path can carry the full load on its own.',paths:[['1'],['2']],dt:'≈26 min',dth:'Based on 99.995% design availability.'},
+ B:{t:'Typical Tier III datacenter',h:'One active power path, with one spare battery',ht:'Called N+1: one extra unit for some parts. Tier III keeps a second route on standby for planned maintenance, but it does not carry the load alongside the first, so a sudden failure on the active path can stop the servers.',paths:[['']],dt:'≈1.6 hrs',dth:'Based on 99.982% design availability, the Tier III standard.'}};
+const F={A:new Set(),B:new Set()}; let T=[];
+const stages=(side,id)=> side==='A'?['city','gen','bat','pdu'].map(k=>k+id):['city','gen','bat','spare','pdu'];
+const base=k=>k.replace(/\d/g,'');
+function upPath(side,id){const f=F[side],g=k=>!f.has(k);
+  if(side==='A') return (g('city'+id)||g('gen'+id))&&g('bat'+id)&&g('pdu'+id);
+  return (g('city')||g('gen'))&&(g('bat')||g('spare'))&&g('pdu');}
+function serversUp(side){return SIDES[side].paths.some(([id])=>upPath(side,id));}
+function isActive(side,k){const f=F[side],b=base(k),id=k.replace(/\D/g,'');
+  if(b==='gen') return f.has('city'+id)&&!f.has(k);
+  if(b==='spare') return f.has('bat')&&!f.has('spare');
+  if(side==='A'&&id==='2') return f.has('bat1')||f.has('pdu1');
+  return false;}
+function renderSide(side){const S=SIDES[side], up=serversUp(side), started=F.A.size+F.B.size>0;
+  $('#side'+side).innerHTML=`<h4>${S.t}</h4><p class="sub">${S.h}${hint(S.ht)}</p>`+
+   `<div class="paths">`+S.paths.map(([id])=>`<div class="prow"><span class="pl">${id?'PATH '+id:'ONE ACTIVE PATH'}</span>${stages(side,id).map(k=>`<div class="stage ${F[side].has(k)?'off':''} ${isActive(side,k)?'active':''}"><svg viewBox="0 0 64 64" aria-hidden="true">${LI[base(k)]||LI.bat}</svg><span>${LBL[base(k)]}${side==='A'&&id==='1'&&TIP[base(k)]?hint(TIP[base(k)]):''}</span></div>`).join('')}</div>`).join('')+`</div>`+
+   `<div class="srv ${up?(started?'on':''):'down'}"><svg viewBox="0 0 64 64" aria-hidden="true">${LI.srv}</svg>${up?(started?'Servers stay on ✓':'Your servers: running'):'Servers go down ✗'}</div>`+
+   `<p class="dfact"><b>${S.dt}</b>expected downtime a year, by design${hint(S.dth)}</p>`;}
+function renderLab(){renderSide('A');renderSide('B');}
+const RESULT="That's the Rated-4 difference: no single failure can take your servers down.";
+const STEPS=[['city1','city','Step 1 of 3 · City power cuts out. Backup generators start automatically, so both datacenters keep running.'],
+ ['bat1','bat','Step 2 of 3 · A battery backup fails. CtrlS moves everything to its second power path. The typical datacenter switches to its one spare battery. Both still running.'],
+ ['pdu1','pdu','Step 3 of 3 · A power distribution unit fails. CtrlS still has a complete second path, so its servers stay on. The typical datacenter has no second path, so its servers go down.']];
+function resetLab(){T.forEach(clearTimeout);T=[];F.A.clear();F.B.clear();setStep(0);$('#cap').textContent='';renderLab();}
+$('#reset').onclick=resetLab;
+$('#drill').onclick=()=>{resetLab();STEPS.forEach(([a,b,txt],i)=>T.push(setTimeout(()=>{F.A.add(a);F.B.add(b);$('#cap').textContent=txt;renderLab();setStep(i+1);},600+i*2600)));T.push(setTimeout(()=>{$('#cap').innerHTML='<b style="color:var(--forest)">'+RESULT+'</b>';},600+3*2600+800));};
+renderLab();
+
+/* map */
+(() => { const svg=$('#map'); const hubs=["Mumbai","Hyderabad","Chennai"]; const M=CFG.markets, by=Object.fromEntries(M.map(m=>[m.c,m]));
+  let lines=''; M.forEach(m=>{ if(m.t==='up')return; const h = hubs.includes(m.c)? hubs.filter(x=>x!==m.c) : [ m.y<300 ? "Mumbai" : "Hyderabad" ];
+    h.forEach(k=>{ if(m.c<k||!hubs.includes(m.c)) lines+=`<line class="mline" data-a="${m.c}" data-b="${k}" pathLength="1" x1="${by[k].x}" y1="${by[k].y}" x2="${m.x}" y2="${m.y}"/>`; }); });
+  const nodes = M.map(m=>`<g class="mnode ${m.t==='edge'?'edge':''} ${m.t==='up'?'up':''}" tabindex="0" role="button" aria-label="${m.c}" data-c="${m.c}" transform="translate(${m.x},${m.y})">
+    ${m.t==='dc'?'<circle class="pulse" r="6"/>':''}<circle class="core" r="${m.t==='dc'?7:5}"/><text x="${m.c==='Bengaluru'?-12:12}" y="4" text-anchor="${m.c==='Bengaluru'?'end':'start'}">${m.c}</text></g>`).join('');
+  svg.innerHTML = `<g id="mlines">${lines}</g><g id="mpulses"></g>` + nodes;
+  const show = c => { const m=by[c]; document.querySelectorAll('.mnode').forEach(n=>n.classList.toggle('sel', n.dataset.c===c));
+    const CI={"Mumbai":{img:"https://cdn.stagingctrls.com/files/mumbai-dc.jpg",u:"/data-centers-in-india/mumbai/"},"Hyderabad":{img:"https://cdn.stagingctrls.com/files/hyderabad-dc.jpg",u:"/data-centers-in-india/hyderabad/"},"Chennai":{img:"https://cdn.stagingctrls.com/files/chennai-dc.jpg",u:"/data-centers-in-india/chennai/"},"Noida":{img:"https://cdn.stagingctrls.com/files/noida-dc.jpg",u:"/data-centers-in-india/noida/"},"Bengaluru":{img:"https://cdn.stagingctrls.com/files/bangalore-dc.jpg",u:"/data-centers-in-india/bangalore/"},"Kolkata":{img:"https://cdn.stagingctrls.com/files/kolkata-dc.jpg",u:"/data-centers-in-india/kolkata/"}}; const ci=CI[c]||{img:'https://cdn.stagingctrls.com/files/edge-datacenter-dc.jpg',u:'/edge-data-centers-india/'};
+    $('#cityPanel').innerHTML = `<div class="cimg imgbox"><img class="ph" src="${ci.img}" alt="CtrlS ${c} datacenter" onerror="this.classList.add('broken')"></div><p class="eyebrow" style="margin:0">${m.t==='dc'?'Datacenter market':m.t==='edge'?'Edge datacenter':'Upcoming edge datacenter'}</p><h3>${c}</h3>
+      <table>${m.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+      <a class="btn" style="margin-top:auto;align-self:flex-start" href="${ci.u}" target="_blank" rel="noopener">Explore ${m.t==='dc'?c+' datacenters':'edge datacenters'} <span class="arrow">→</span></a>
+      <p style="font-size:12px;color:var(--g3)">Capacities as listed on ctrls.com.</p>`; };
+  svg.querySelectorAll('.mnode').forEach(n=>{ ['mouseenter','focus','click'].forEach(ev=>n.addEventListener(ev,()=>show(n.dataset.c))); n.addEventListener('keydown',e=>{if(e.key==='Enter')show(n.dataset.c)}); });
+  show("Mumbai");
+})();
+
+/* cases, impact, badges */
+const CASEU=["/case-studies/kfintech-powers-high-volume-financial-operations-with-ctrls-2/", "/case-studies/trigyn-strengthens-global-operations-with-ctrls-high-resilience-infrastructure/", "/case-studies/public-sector-bank-strengthens-disaster-recovery-with-ctrls-2/"];
+$('#cases').innerHTML = CFG.cases.map((c,i)=>`<a class="case rv d${i}" href="${CASEU[i]}" target="_blank" rel="noopener"><p class="who">${c.who}</p><h3>${c.h}</h3><p class="n">${c.n}</p><p>${c.p}</p><span class="link">Read the story <span class="arrow">→</span></span></a>`).join('');
+if($('#impact')) $('#impact').innerHTML = CFG.impact.map(x=>`<div><b>${x.n}</b><span>${x.l}</span></div>`).join('');
+$('#badges').innerHTML = CFG.badges.map(b=>`<div class="badge">${b}</div>`).join('');
+
+/* resources */
+const rkeys=Object.keys(CFG.resources);
+$('#resTabs').innerHTML = rkeys.map((k,i)=>`<button class="chip" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${k}</button>`).join('');
+const resRender = i => { const k=rkeys[i]; $('#resGrid').innerHTML = CFG.resources[k].map(r=>`<a class="res" href="${r.u||(k==='Whitepapers'?'https://www.ctrls.com/white-papers/':'#resources')}" ${k==='Whitepapers'?'target="_blank" rel="noopener"':''}><p class="k">${k.replace(/s$/,'')} · ${r.k}</p><h3>${r.h}</h3>${r.d?`<p class="rd">${r.d}</p>`:''}<span class="link">${k==='Whitepapers'?'Download':'Read'} <span class="arrow">→</span></span></a>`).join(''); };
+resRender(0); tabs('#resTabs', resRender);
+
+/* hero stat → cooling tab */
+document.querySelectorAll('.stat.clk').forEach(st=>{ const go=()=>{ const i=CFG.seven.findIndex(x=>x.k===st.dataset.go); document.querySelectorAll('#sevTabs [role=tab]')[i].click(); $('#seven').scrollIntoView({behavior:reduce?'auto':'smooth'}); };
+  st.addEventListener('click',e=>{ if(e.target.closest('.hint')){ e.target.closest('.hint').classList.toggle('open'); return; } go(); }); st.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); }); });
+
+/* scroll reveal + count-up */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('in');
+  e.target.querySelectorAll?.('.cnt').forEach(countUp); io.unobserve(e.target); }), {threshold:.18});
+document.querySelectorAll('.rv,#ladder,#timeline').forEach(el=>io.observe(el));
+if(reduce) document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+
+/* asset-slot review toggle */
+
+/* hero: starts digital (GPU tiles) → compress (racks) → physical (AI hall) */
+(() => { const hero=$('#hero'), c=$('#hall'), x=c.getContext('2d'); let W,H,dpr=Math.min(2,devicePixelRatio||1); let tiles=[];
+  const COLS=28, ROWS=14, T1=2.4, T2=4.6, T3=7.0, READY=6.8;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, cl=v=>Math.max(0,Math.min(1,v));
+  const VP=()=>[W*(0.68+(window.MX||0)*0.05), H*(0.46+(window.MY||0)*0.05), Math.min(W,H)*0.9];
+  function build(){ tiles=[]; const gw=Math.min(W*0.44,720), cell=gw/COLS, gx=W*0.74-gw/2, gy=H*0.5-cell*ROWS/2;
+    const RACKS=10, rw=gw/RACKS*0.62, rgap=gw/RACKS, units=Math.ceil(COLS*ROWS/RACKS), uh=(cell*ROWS*1.25)/units; let i=0;
+    for(let r=0;r<ROWS;r++)for(let col=0;col<COLS;col++){ const k=i++, rack=k%RACKS, u=Math.floor(k/RACKS);
+      tiles.push({g:[gx+col*cell+cell/2, gy+r*cell+cell/2, cell*0.78], r:[gx+rack*rgap+rgap/2, gy-cell*ROWS*0.12+u*uh+uh/2, rw, uh*0.82],
+        side:rack<RACKS/2?-1:1, z:1.6+(rack%(RACKS/2))*3.4+(u%3)*0.9, h:-1.05+(u/units)*2.0, lit:Math.random()*1.8, ph:Math.random()*6.28, hue:Math.random()<.8?'70,185,70':'91,199,145'}); } }
+  const size=()=>{ W=c.clientWidth; H=c.clientHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); build(); };
+  size(); addEventListener('resize',size);
+  let seen=false; try{ seen=sessionStorage.getItem('ctrlsIntro')==='1'; sessionStorage.setItem('ctrlsIntro','1'); }catch(e){}
+  let t0=performance.now(); if(reduce||seen) t0-=9000; let isReady=false;
+  function ready(){ if(isReady) return; isReady=true; hero.classList.remove('intro'); document.querySelectorAll('#heroStats .cnt').forEach(countUp); }
+  $('#skipIntro').onclick=()=>{ t0=performance.now()-9000; };
+  window.heroVis=true; new IntersectionObserver(es=>es.forEach(e=>window.heroVis=e.isIntersecting)).observe(hero);
+  function corridor(t,a){ const [vx,vy,F]=VP(), P=(X,Y,Z)=>[vx+X*F/Z, vy+Y*F/Z];
+    for(let z=30;z>=1.2;z-=1.1){[-1,1].forEach(s=>{const p1=P(s*1.4,-1.2,z),p2=P(s*1.4,1,z),p3=P(s*1.4,-1.2,z+1.1),p4=P(s*1.4,1,z+1.1);
+      const al=Math.max(0,.62-z/42)*a; x.fillStyle=`rgba(2,64,89,${al*.6})`; x.strokeStyle=`rgba(91,199,145,${Math.min(.85,al*1.25)})`; x.lineWidth=1.3;
+      x.beginPath();x.moveTo(p1[0],p1[1]);x.lineTo(p3[0],p3[1]);x.lineTo(p4[0],p4[1]);x.lineTo(p2[0],p2[1]);x.closePath();x.fill();x.stroke();
+      const m1=P(s*1.4,-0.1,z),m2=P(s*1.4,-0.1,z+1.1); x.strokeStyle=`rgba(91,199,145,${al*.45})`; x.beginPath();x.moveTo(m1[0],m1[1]);x.lineTo(m2[0],m2[1]);x.stroke(); x.lineWidth=1;});}
+    for(let k=-3;k<=3;k++){const p1=P(k*.4,1,1.2),p2=P(k*.4,1,30); x.strokeStyle=`rgba(91,199,145,${.08*a})`; x.beginPath();x.moveTo(p1[0],p1[1]);x.lineTo(p2[0],p2[1]);x.stroke();} }
+  function frame(now){ requestAnimationFrame(frame); if(!window.heroVis) return;
+    const t=(now-t0)/1000; x.clearRect(0,0,W,H);
+    [['il1',0.3,2.3],['il2',2.5,4.5],['il3',4.7,6.6]].forEach(([id,a,b])=>{const el=document.getElementById(id); el.classList.toggle('on',t>=a&&t<b); el.classList.toggle('off',t>=b);});
+    if(t>=READY) ready();
+    const pC=ease(cl((t-T1)/(T2-T1-0.4))), pH=ease(cl((t-T2)/(T3-T2)));
+    if(pH>0) corridor(t,pH);
+    const [vx,vy,F]=VP();
+    tiles.forEach(o=>{ const on=t>=o.lit, blink=(Math.sin(t*3+o.ph)+1)/2; let px,py,w,h,al;
+      if(pH<=0){ px=o.g[0]+(o.r[0]-o.g[0])*pC; py=o.g[1]+(o.r[1]-o.g[1])*pC; w=o.g[2]+(o.r[2]-o.g[2])*pC; h=o.g[2]+(o.r[3]-o.g[2])*pC; al=on?(0.35+0.65*(pC>0?1:blink*0.7+0.3)):0.08; }
+      else { const cx=vx+o.side*1.39*F/o.z, cy=vy+o.h*F/o.z, led=Math.max(1.4,9/o.z); px=o.r[0]+(cx-o.r[0])*pH; py=o.r[1]+(cy-o.r[1])*pH; w=o.r[2]+(led-o.r[2])*pH; h=o.r[3]+(led-o.r[3])*pH; al=(0.4+0.6*blink)*Math.max(.2,1-o.z/30*0.6); }
+      x.fillStyle=`rgba(${o.hue},${al})`; x.fillRect(px-w/2,py-h/2,w,h);
+      if(pH<=0&&pC<0.05&&!on){x.strokeStyle='rgba(91,199,145,.12)';x.strokeRect(px-w/2,py-h/2,w,h);} }); }
+  requestAnimationFrame(frame); })();
+
+/* ===== interaction layer ===== */
+(() => {
+const RM = reduce;
+/* scroll progress + active nav */
+const nav=$('nav.top'); const bar=document.createElement('div'); bar.className='sprog'; nav.appendChild(bar);
+
+let ticking=false;
+function onScroll(){ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ ticking=false;
+  const h=document.documentElement; bar.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`;
+  ladderScroll(); susParallax(); }); }
+addEventListener('scroll',onScroll,{passive:true});
+
+/* card spotlight */
+document.querySelectorAll('.acard,.case,.res,.scard,.badge,.sevcopy,.fcard,.cityp,.tcell').forEach(el=>{ el.classList.add('spot');
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(); el.style.setProperty('--x',(e.clientX-r.left)+'px'); el.style.setProperty('--y',(e.clientY-r.top)+'px');}); });
+document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('.res'); if(el&&!el.classList.contains('spot')){el.classList.add('spot'); el.addEventListener('pointermove',ev=>{const r=el.getBoundingClientRect(); el.style.setProperty('--x',(ev.clientX-r.left)+'px'); el.style.setProperty('--y',(ev.clientY-r.top)+'px');});}});
+
+/* hero corridor follows the mouse (eased) */
+let tx=0,ty=0; window.MX=0; window.MY=0;
+if(!RM){ $('#hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect(); tx=(e.clientX-r.left)/r.width-.5; ty=(e.clientY-r.top)/r.height-.5;});
+  (function ease(){ if(window.heroVis!==false){ window.MX+=(tx-window.MX)*0.05; window.MY+=(ty-window.MY)*0.05; } requestAnimationFrame(ease); })(); }
+
+/* generic count-up for text numbers */
+function countText(el){ const raw=el.textContent; const m=raw.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/s); if(!m||/^[A-Za-z]/.test(m[3])) return;
+  const target=parseFloat(m[2].replace(/,/g,'')), dec=(m[2].split('.')[1]||'').length, comma=m[2].includes(','); if(RM) return;
+  const t0=performance.now(), d=1400; (function step(t){ const p=Math.min(1,(t-t0)/d), e=1-Math.pow(1-p,3); let v=(target*e).toFixed(dec); if(comma) v=Number(v).toLocaleString('en-IN');
+    el.textContent=m[1]+v+m[3]; if(p<1) requestAnimationFrame(step); else el.textContent=raw; })(t0); }
+
+/* trust: fractions as dots */
+$('#trustGrid').innerHTML = CFG.trust.map(t=>{ const f=t.n.split('/'); const dots=false?`<div class="dots" aria-hidden="true">${Array.from({length:+f[1]},(_,i)=>`<i data-l="${i<+f[0]?1:0}"></i>`).join('')}</div>`:'';
+  return `<div class="tcell spot"><div class="n">${t.n}</div><div class="l">${t.l}</div>${dots}</div>`; }).join('');
+document.querySelectorAll('.tcell').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(); el.style.setProperty('--x',(e.clientX-r.left)+'px'); el.style.setProperty('--y',(e.clientY-r.top)+'px');}));
+function lightDots(){ document.querySelectorAll('#trustGrid .tcell').forEach((c,ci)=>{ c.querySelectorAll('.dots i').forEach((d,i)=>{ if(d.dataset.l==='1') setTimeout(()=>d.classList.add('lit'), RM?0:300+ci*180+i*140); }); }); document.querySelectorAll('#trustGrid .n').forEach(countText); }
+
+/* icons draw themselves */
+document.querySelectorAll('.acard .ico, .rico').forEach(svg=>{ svg.classList.add('draw'); svg.querySelectorAll('path,rect,circle,line,polygon').forEach(n=>n.setAttribute('pathLength','1')); });
+const setPL=()=>document.querySelectorAll('.picon svg *').forEach(n=>n.setAttribute('pathLength','1')); setPL();
+
+/* solutions: auto-advance with progress, stops once the visitor takes over */
+const tabsEl=$('.tabs'); const tp=document.createElement('div'); tp.className='tprog'; tp.innerHTML='<b></b>'; tabsEl.appendChild(tp);
+const solTabs=[...document.querySelectorAll('#solTabs [role=tab]')]; let solI=0, solT0=0, solPaused=false, solStopped=RM, solVisible=false; const DUR=6000;
+solTabs.forEach((t,i)=>t.addEventListener('click',e=>{ if(e.isTrusted){ solStopped=true; tp.style.display='none'; } solI=i; }));
+tabsEl.addEventListener('pointerenter',()=>solPaused=true); tabsEl.addEventListener('pointerleave',()=>{solPaused=false; solT0=performance.now()-solElapsed;});
+let solElapsed=0;
+(function solLoop(t){ if(!solStopped&&solVisible&&!solPaused){ if(!solT0) solT0=t; solElapsed=t-solT0; tp.firstChild.style.transform=`scaleX(${Math.min(1,solElapsed/DUR)})`;
+  if(solElapsed>=DUR){ solI=(solI+1)%solTabs.length; solTabs[solI].click(); setPL(); solT0=t; solElapsed=0; } } requestAnimationFrame(solLoop); })(0);
+
+/* deployment: steps light up with scroll */
+const rungs=[...document.querySelectorAll('.rung')];
+function ladderScroll(){ const L=$('#ladder'); if(!L) return; const r=L.getBoundingClientRect(); const p=(innerHeight*0.85-r.top)/(innerHeight*0.55);
+  rungs.forEach((g,i)=>{ const on = RM || p > i*0.25; g.classList.toggle('lit',on); if(on) g.querySelector('.rico').classList.add('go'); }); }
+
+/* map: network draws outward from hubs, pulses travel, hover highlights links */
+const mapSvg=$('#map'), mlines=[...document.querySelectorAll('.mline')];
+mlines.forEach(l=>{ const dx=l.x2.baseVal.value-l.x1.baseVal.value, dy=l.y2.baseVal.value-l.y1.baseVal.value; l.style.transitionDelay=(Math.hypot(dx,dy)/300).toFixed(2)+'s'; });
+document.querySelectorAll('.mnode').forEach(n=>{ const c=n.dataset.c; n.addEventListener('mouseenter',()=>mlines.forEach(l=>l.classList.toggle('hl',l.dataset.a===c||l.dataset.b===c))); n.addEventListener('mouseleave',()=>mlines.forEach(l=>l.classList.remove('hl'))); });
+let mapOn=false, mapVis=false; const pulses=[]; new IntersectionObserver(es=>es.forEach(e=>mapVis=e.isIntersecting)).observe(mapSvg);
+const pg=$('#mpulses');
+for(let i=0;i<7;i++){ const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('r','2.4'); c.style.opacity=0; pg.appendChild(c); pulses.push({el:c,line:mlines[(i*3)%mlines.length],t:Math.random()}); }
+(function pulseLoop(){ if(mapOn&&mapVis&&!RM){ pulses.forEach(p=>{ p.t+=0.006; if(p.t>1){p.t=0;p.line=mlines[Math.floor(Math.random()*mlines.length)];}
+  const l=p.line, x=l.x1.baseVal.value+(l.x2.baseVal.value-l.x1.baseVal.value)*p.t, y=l.y1.baseVal.value+(l.y2.baseVal.value-l.y1.baseVal.value)*p.t;
+  p.el.setAttribute('cx',x); p.el.setAttribute('cy',y); p.el.style.opacity=Math.sin(p.t*Math.PI)*0.9; }); } requestAnimationFrame(pulseLoop); })();
+
+/* lab: invite + step indicator */
+window.setStep = n => document.querySelectorAll('.lsteps i').forEach((d,i)=>d.classList.toggle('on',i<n));
+$('#drill').addEventListener('click',()=>$('#drill').classList.remove('invite'));
+
+/* sustainability photo drift */
+function susParallax(){ if(RM) return; const L=document.querySelector('.land'); if(!L) return; const r=L.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  const p=(r.top+r.height/2-innerHeight/2)/innerHeight; L.querySelectorAll('img').forEach(im=>{ const d=+im.dataset.d; im.style.transform=`translateY(${(p*d*400).toFixed(1)}px)`; }); }
+
+/* customer stories: one more verified line on hover/focus */
+const MORE={"KFintech":"Dedicated cage setups plus managed services from OS and storage to SOC operations.","Trigyn":"ILL, P2P, MPLS and multi-operator networks, with 24×7 NOC and SOC monitoring.","Public sector bank":"Nine-zone physical security and 24×7 managed DR operations."};
+document.querySelectorAll('.case').forEach(c=>{ const who=c.querySelector('.who').textContent; if(MORE[who]){ const d=document.createElement('p'); d.className='more'; d.textContent=MORE[who]; c.querySelector('.link').before(d); c.tabIndex=0; } });
+
+/* certifications: staggered + issuer on hover */
+const BT={"Two-time RoSPA Award":"RoSPA: Royal Society for the Prevention of Accidents (UK)","Two-time CII EHS Excellence Silver":"CII: Confederation of Indian Industry","ISO 45001:2018":"International standard for occupational health and safety management","Eight-time Great Place to Work®":"Certified by Great Place to Work®","Rated-4 datacenter network":"Rated-4 is the highest TIA-942 datacenter design rating","Sword of Honour, British Safety Council (2025)":"Awarded by the British Safety Council"};
+document.querySelectorAll('.badge').forEach((b,i)=>{ b.style.transitionDelay=(i*0.07)+'s'; const t=BT[b.textContent.trim()]; if(t){ b.insertAdjacentHTML('beforeend',`<span class="bt" role="tooltip">${t}</span>`); b.tabIndex=0; } });
+
+/* observers: trigger each effect once, when it scrolls into view */
+const once=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target;
+  if(el.id==='trustGrid') lightDots();
+  if(el.id==='map'){ el.closest('.mapbox').classList.add('map-on'); mapOn=true; }
+  if(el.classList.contains('speedrow')) el.classList.add('in');
+  if(el.classList.contains('lab2')) $('#drill').classList.add('invite');
+  if(el.classList.contains('badges')) el.classList.add('in');
+  if(el.classList.contains('cases')||el.classList.contains('sus')||el.classList.contains('impact')) el.querySelectorAll('.n, b').forEach(countText);
+  if(el.classList.contains('tabs')) solVisible=true;
+  once.unobserve(el); }),{threshold:.3});
+['#trustGrid','#map','.speedrow','.lab2','.badges','.cases','.sus','#impact','.tabs'].forEach(q=>{ const el=document.querySelector(q); if(el) once.observe(el); });
+new IntersectionObserver(es=>es.forEach(e=>{ solVisible=e.isIntersecting; })).observe(tabsEl);
+onScroll();
+})();
+
+/* ===== AI-ready: will your workload fit? ===== */
+(() => {
+const MAX=250, AIR=35, TYP=15, $$=id=>document.getElementById(id);
+const WL=[{k:'Enterprise apps',v:10,d:'Databases, ERP and business software on everyday servers.'},
+ {k:'AI inference',v:40,d:'Trained AI models answering users in real time.'},
+ {k:'AI training',v:120,d:'GPU clusters learning from data, running flat out for days.'},
+ {k:'Next-gen GPU rack',v:140,d:'The latest GPU systems, such as NVIDIA GB200 NVL72.'},
+ {k:'CtrlS maximum',v:250,d:'The highest rack density CtrlS AI halls support.'}];
+const IC={air:'<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="4"/><path d="M32 28c0-10 6-16 12-14M36 32c10 0 16 6 14 12M32 36c0 10-6 16-12 14M28 32c-10 0-16-6-14-12"/>',
+ liquid:'<path d="M32 8S16 28 16 40a16 16 0 0032 0C48 28 32 8 32 8z"/><path d="M24 42a8 8 0 008 8"/>',
+ chip:'<rect x="18" y="18" width="28" height="28"/><path d="M8 26h10M8 38h10M46 26h10M46 38h10M32 8v10M32 46v10M26 30c2-3 4-3 6 0s4 3 6 0"/>',
+ imm:'<path d="M10 24v28h44V24"/><path d="M10 34c6-4 12 4 18 0s12 4 18 0 8 2 8 2"/><rect x="24" y="12" width="16" height="30"/>'};
+const B=[[5,AIR,'Air cooling','#024059'],[AIR,70,'Liquid needed','#02687388'],[70,160,'Direct-to-chip liquid','#026873'],[160,MAX,'Liquid + immersion','#004641']];
+const pc=v=>((v-5)/(MAX-5))*100;
+$$('aiTrack').innerHTML=B.map(([a,b,l,c])=>`<div class="ai-band" style="width:${pc(b)-pc(a)}%;background:${c}"><span>${l}</span></div>`).join('');
+$$('aiMark').style.left=pc(AIR)+'%';
+$$('aiRack').innerHTML=Array.from({length:10},()=>'<div class="ai-unit"><i></i><i></i><i></i></div>').join('');
+const chips=$$('aiChips'); chips.innerHTML=WL.map((w,i)=>`<button class="ai-chip" data-i="${i}">${w.k} · ${w.v} kW</button>`).join('');
+const kw=$$('aiKw');
+const near=v=>{let b=null;WL.forEach(w=>{if(Math.abs(w.v-v)<=6&&(!b||Math.abs(w.v-v)<Math.abs(b.v-v)))b=w});return b;};
+function render(v){
+  $$('aiKwv').textContent=v; $$('aiFill').style.width=pc(v)+'%';
+  const on=Math.max(1,Math.round(v/MAX*10)); document.querySelectorAll('.ai-unit').forEach((u,i)=>u.classList.toggle('on',i<on));
+  const w=near(v); $$('aiWl').textContent=w?w.k:'Custom load'; $$('aiWd').textContent=w?w.d:'Drag to compare any density.';
+  chips.querySelectorAll('.ai-chip').forEach(c=>c.classList.toggle('on',!!w&&+c.dataset.i===WL.indexOf(w)));
+  let ic,ch,cp;
+  if(v<=AIR){ic='air';ch='Air cooling is enough';cp='Fans and cold aisles can carry this heat away.';}
+  else if(v<=70){ic='liquid';ch='Beyond air: liquid cooling needed';cp='Air cooling reaches its limit at around 30–35 kW per rack.';}
+  else if(v<=160){ic='chip';ch='Direct-to-chip liquid cooling';cp='Coolant runs straight to the GPUs to carry the heat away.';}
+  else{ic='imm';ch='Direct-to-chip and immersion cooling';cp='At the highest densities, servers can sit fully in cooling liquid.';}
+  $$('aiCico').innerHTML=IC[ic]; $$('aiCh').textContent=ch; $$('aiCp').textContent=cp;
+  $$('aiRT').className='ai-res '+(v<=TYP?'ok':v<=AIR?'warn':'no');
+  $$('aiVT').textContent=v<=TYP?'✓ Fits':v<=AIR?'⚠ At its limit':"✗ Can't host this";
+  $$('aiPT').textContent=v<=TYP?'Built for 5–15 kW per rack.':v<=AIR?'Above its 5–15 kW design, near the air-cooling ceiling.':"Air-cooled halls can't remove this much heat without a full redesign.";
+  $$('aiVC').textContent='✓ Fits';
+  $$('aiPC').textContent=v<=AIR?'Hosted in Rated-4 halls, with room to grow.':'Supported up to 250 kW per rack, with liquid and immersion cooling.';
+}
+kw.addEventListener('input',()=>render(+kw.value));
+let raf; const go=v=>{cancelAnimationFrame(raf); const s0=+kw.value,t0=performance.now(); (function st(t){const p=Math.min(1,(t-t0)/500),e=1-Math.pow(1-p,3),c=Math.round(s0+(v-s0)*e); kw.value=c; render(c); if(p<1&&!reduce) raf=requestAnimationFrame(st); else {kw.value=v;render(v);}})(t0);};
+chips.addEventListener('click',e=>{const b=e.target.closest('.ai-chip'); if(b) go(WL[+b.dataset.i].v);});
+render(10);
+/* tabs */
+const tA=$$('ctAI'), tR=$$('ctR4'), pA=$$('pAI'), pR=$$('pR4');
+function sel(ai,focus){ tA.classList.toggle('on',ai); tR.classList.toggle('on',!ai); tA.setAttribute('aria-selected',ai); tR.setAttribute('aria-selected',!ai);
+  tA.tabIndex=ai?0:-1; tR.tabIndex=ai?-1:0; pA.hidden=!ai; pR.hidden=ai; if(focus)(ai?tA:tR).focus(); if(!ai){ const d=$$('drill'); d.classList.remove('invite'); void d.offsetWidth; d.classList.add('invite'); } }
+tA.onclick=()=>sel(true); tR.onclick=()=>sel(false);
+[tA,tR].forEach(t=>t.addEventListener('keydown',e=>{ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault(); sel(t!==tA?true:false,true);} }));
+})();
+
+/* rev3: staging-style header behaviour */
+(()=>{const nav=document.querySelector('nav.top'), tk=document.querySelector('.ticker'); let last=scrollY;
+ function upd(){const th=tk?tk.offsetHeight:0, y=scrollY; nav.style.setProperty('--navtop',Math.max(0,th-y)+'px');
+  nav.classList.toggle('solid',y>th+10);
+  const open=nav.matches(':hover')||nav.contains(document.activeElement);
+  if(y>last+4&&y>400&&!open) nav.classList.add('hide'); else if(y<last-4||y<=400) nav.classList.remove('hide');
+  last=y;}
+ addEventListener('scroll',upd,{passive:true}); upd();})();
+</script>
+</body>
+</html>
